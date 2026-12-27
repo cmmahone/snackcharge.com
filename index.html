@@ -26,11 +26,14 @@ article{padding:28px 0;border-top:3px solid}article{display:flex;flex-direction:
 form{display:grid;gap:14px}label{display:grid;gap:5px;font-weight:bold}
 input,select,textarea{width:100%;min-width:0;font:16px Arial;padding:14px;border-radius:9px;background:white;border:0;color:#22193c}
 form p{margin:0;font-size:15px}textarea{height:158px}footer{font-size:14px}
-@media(max-width:830px){.hero,#request,.region,.cards{grid-template-columns:1fr;gap:26px}nav a:not(.btn){display:none}header{gap:6px}header .btn{padding:12px;font-size:14px}.hero{padding-top:48px}.hero>svg{max-width:450px;margin:auto}.cards{gap:0}article{padding:24px 0}.actions{gap:18px}h1{font-size:clamp(42px,10vw,72px)}}
+@media(max-width:830px){.hero,#request,.region,.cards{grid-template-columns:1fr;gap:26px}nav a:not(.btn):not(.about){display:none}header{gap:6px}header .btn{padding:12px;font-size:14px}.hero{padding-top:48px}.hero>svg{max-width:450px;margin:auto}.cards{gap:0}article{padding:24px 0}.actions{gap:18px}h1{font-size:clamp(42px,10vw,72px)}}
+nav a[aria-current]{color:#ffe44e;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:550px){header nav{gap:12px;font-size:14px}header .btn{padding:10px}header{gap:12px}}
+@media(max-width:425px){header nav{width:100%}}
 </style>
-<header id="top"><a class="logo" href="#top"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+PHBhdGggc3Ryb2tlPSIjMjIxOTNjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmZTA0MyIgZD0iTTE5IDFIMzlMMjMgMThIMzVMMyA0NEwxNSAyNEgyWiIvPjwvc3ZnPg=="> SnackCharge</a><nav><a href="#services">Services</a><a href="#areas">Service areas</a><a class="btn" href="#request">Get started ↗</a></nav></header>
+<header id="top"><a class="logo" href="#top"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+PHBhdGggc3Ryb2tlPSIjMjIxOTNjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmZTA0MyIgZD0iTTE5IDFIMzlMMjMgMThIMzVMMyA0NEwxNSAyNEgyWiIvPjwvc3ZnPg=="> SnackCharge</a><nav><a class="about" href="about.html">About Us</a><a href="#services">Services</a><a href="#areas">Service areas</a><a class="btn" href="#request">Get started ↗</a></nav></header>
 <main>
-<section class="hero"><div><small>Greater Philadelphia &amp; Washington, DC</small>
+<section class="hero"><div>
 <h1>Snacks, coffee<br>and a charge.<br><b>Right on site.</b></h1>
 <p>Give your team or guests a place to grab a drink, pick up a snack, or rent a power bank without leaving your building.</p>
 <div class="actions"><a class="btn" href="#request" data-kind="0">Request a consultation ↗</a><a href="#services">Explore services ↓</a></div></div>
@@ -68,7 +71,7 @@ form p{margin:0;font-size:15px}textarea{height:158px}footer{font-size:14px}
 <label>Contact email<input required name="email" type="email" autocomplete="email"></label>
 <button>Prepare request ↗</button><p>Preview only. You can copy your request below. Nothing is sent or saved by this page.</p>
 <textarea readonly hidden aria-label="Request ready to copy" id="draft"></textarea></form></section>
-</main><footer><a href="#top" class="logo"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+PHBhdGggc3Ryb2tlPSIjMjIxOTNjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmZTA0MyIgZD0iTTE5IDFIMzlMMjMgMThIMzVMMyA0NEwxNSAyNEgyWiIvPjwvc3ZnPg=="> SnackCharge</a><a href="#top">Back to top ↑</a></footer>
+</main><footer><a href="#top" class="logo"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+PHBhdGggc3Ryb2tlPSIjMjIxOTNjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmZTA0MyIgZD0iTTE5IDFIMzlMMjMgMThIMzVMMyA0NEwxNSAyNEgyWiIvPjwvc3ZnPg=="> SnackCharge</a><a href="about.html">About Us</a><a href="#top">Back to top ↑</a></footer>
 <script>
 const form=document.querySelector('#inquiry'),service=document.querySelector('#kind'),output=document.querySelector('#draft');
 document.querySelectorAll('[data-kind]').forEach(a=>a.onclick=()=>{service.selectedIndex=Number(a.dataset.kind);output.hidden=true});
