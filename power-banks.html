@@ -10,13 +10,16 @@
 <p>Guests can rent a portable charger and keep using their phones without leaving your venue to recharge.</p>
 <a class="btn" href="index.html?service=3#request">Ask about rentals</a></div>
 <svg class="art" viewBox="0 0 75 65" aria-hidden="true"><rect x="14" y="3" width="43" height="59" rx="8" stroke="#211939" stroke-width="4" fill="#5030ce"/><path fill="#ffe44e" d="M37 10L22 36H34L30 54 49 26H37Z"/></svg></section>
-<section><h2>What it does for your venue</h2><div class="cards">
-<article><h3>Keep guests on site</h3><p>A guest with a low battery can rent a charger and stay for the rest of the event.</p></article>
-<article><h3>Encourage extra purchases</h3><p>Guests who stay longer may grab another drink or snack.</p></article>
+<section class="why" id="why"><h2>When someone asks, “Got a charger?”</h2>
+<p>You know how it goes. The place is packed, someone’s phone is about to die, and they ask your bartender or front desk for help. Now your staff are hunting for a cable, finding a free outlet and keeping an eye on a stranger’s phone while other people wait.</p>
+<div class="cards">
+<article><h3>Your staff can just point</h3><p>With a station in the room, the answer is “right over there.” People rent a power bank themselves, plug in and take it with them. Their phone stays in their own hands, and your staff get back to work.</p></article>
+<article><h3>One less reason to leave</h3><p>Your customers need their phones to find their friends, pull up a ticket, pay and get a ride home. When the battery runs low, heading out starts to look like the smart move. A charger they can carry back to their table lets them stay for dessert, another round or the last song.</p></article>
+<article><h3>Nothing extra for your team</h3><p>We take care of the station, so it isn’t another job on your list. Your team can look after the room while we look after the chargers.</p></article>
 </div></section>
 <section class="how setup" id="get-started"><h2>How to get started</h2>
 <ol>
-<li><h3>Place order</h3><p>Pick a <a href="#stations">charging station</a> and <a href="index.html?service=3#request">place your order</a>. Not sure which one fits your venue? <a href="index.html?service=0#request">Reach out to us</a> and we’ll help you choose.</p></li>
+<li><h3>Place order</h3><p>Pick a <a href="#stations">charging station</a> and <a href="index.html?service=3#request" data-order>place your order</a>. Not sure which one fits your venue? <a href="index.html?service=0#request">Reach out to us</a> and we’ll help you choose.</p></li>
 <li><h3>Confirm the details</h3><p>We’ll reach out within 24 hours to confirm your order and make sure the station is the right size for your venue.</p></li>
 <li><h3>Get set up</h3><p>We bring the station to your venue and set it up in less than an hour. We maintain it completely free, so you don’t need to worry about anything.</p></li>
 </ol></section>
@@ -47,9 +50,9 @@
 <p class="credit">Tabletop heights don’t include the screen. Images are mock-ups; your machine may look different.</p></section>
 <section class="how" id="how"><h2>How it works</h2><p>Guests pick up a power bank, charge their phones on the go, and dock the battery when they’re done.</p>
 <ol>
-<li><h3>Guests rent</h3><p>Guests follow the instructions on the station. They scan its rental QR code or use the card reader if available. They review the rate and rental terms before confirming, then take the power bank from the slot that unlocks.</p></li>
-<li><h3>Guests charge</h3><p>Guests choose the cable that fits their phone and plug it in. They carry the power bank with them while their phone charges.</p></li>
-<li><h3>Guests return</h3><p>Guests insert the battery into an empty slot at a compatible station. They follow the return instructions and check the screen or their rental receipt for confirmation that the rental ended.</p></li>
+<li><h3>Rent</h3><p>They scan the station’s rental QR code or use the card reader if available. After reviewing the rate and rental terms, they confirm and take the power bank from the slot that unlocks.</p></li>
+<li><h3>Charge</h3><p>They choose the cable that fits their phone and plug it in. The power bank goes with them while the phone charges.</p></li>
+<li><h3>Return</h3><p>They insert the battery into an empty slot at a compatible station, follow the return instructions, and check the screen or their rental receipt to confirm that the rental ended.</p></li>
 </ol></section>
 <section class="setup"><h2>Choose your setup</h2><div class="cards">
 <article><h3>Screen</h3><p>Pick a touchscreen, a display screen or no screen on many tabletop models.</p></article>
@@ -59,6 +62,76 @@
 <section><h2>Ask us about your space.</h2><p>Tell us where you’re located and who uses your space. We serve offices and venues of all sizes across Greater Philadelphia and the Washington, DC area.</p>
 <div class="actions"><a class="btn" href="index.html?service=3#request">Ask about rentals</a><a href="mailto:info@snackcharge.com">info@snackcharge.com</a></div></section>
 </main><footer><a href="index.html" class="logo"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+PHBhdGggc3Ryb2tlPSIjMjIxOTNjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmZTA0MyIgZD0iTTE5IDFIMzlMMjMgMThIMzVMMyA0NEwxNSAyNEgyWiIvPjwvc3ZnPg=="> SnackCharge</a><a href="index.html">Home</a><a href="#top">Back to top ↑</a></footer>
+<div class="cart" id="cart" hidden><span role="status"></span><button type="button" data-order>Review order</button></div>
+<dialog id="order" aria-labelledby="order-title">
+<div class="top"><h2 id="order-title">Your order</h2><button type="button" class="x" aria-label="Close">×</button></div>
+<div id="empty"><p>You haven’t picked a station yet.</p><button type="button" id="browse">See charging stations</button></div>
+<ul id="lines"></ul>
+<form id="details"><p>No account or payment needed. We’ll reach out within 24 hours to confirm your order.</p>
+<fieldset><legend>Your details</legend>
+<label class="wide">Full name<input required name="name" autocomplete="name"></label>
+<label>Email<input required name="email" type="email" autocomplete="email"></label>
+<label>Phone number<input required name="phone" type="tel" autocomplete="tel" minlength="7"></label></fieldset>
+<fieldset><legend>Venue</legend>
+<label class="wide">Venue name<input required name="venue" autocomplete="organization"></label>
+<label class="wide">Street address<input required name="street" autocomplete="address-line1"></label>
+<label class="wide">Suite or floor (optional)<input name="unit" autocomplete="address-line2"></label>
+<label>ZIP code<input required name="zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" title="Five-digit ZIP code"></label>
+<label>City<input required name="city" autocomplete="address-level2"></label>
+<label>State<input required name="state" autocomplete="address-level1" placeholder="PA, NJ, DC…"></label>
+<label class="wide">Anything else? (optional)<textarea name="notes" placeholder="Black or white, where it will go, best time to call"></textarea></label></fieldset>
+<button>Send order request</button></form>
+<div id="sent" hidden><h3>One last step</h3><p>Press send in your email app to finish. We’ll reach out within 24 hours to confirm your order.</p><p>If your email app didn’t open, send the text below to <a href="mailto:info@snackcharge.com">info@snackcharge.com</a>.</p><textarea readonly aria-label="Order ready to copy"></textarea><button type="button" id="back">Edit order</button></div>
+</dialog>
+<script>
+const $=s=>document.querySelector(s),dialog=$('#order'),details=$('#details'),sent=$('#sent'),cards=[...document.querySelectorAll('.range article')];
+const names=cards.map(c=>c.querySelector('h4').textContent);
+let cart={};
+try{const saved=JSON.parse(localStorage.getItem('order'))||{};for(const n of names)if(Number.isInteger(saved[n])&&saved[n]>0&&saved[n]<100)cart[n]=saved[n]}catch{}
+const stepper=n=>{
+ const d=document.createElement('div');d.className='qty';d.dataset.name=n;
+ d.innerHTML=`<button type="button" data-step="-1" aria-label="Remove one ${n}">−</button><output></output><button type="button" data-step="1" aria-label="Add one ${n}">+</button>`;
+ return d;
+};
+cards.forEach((c,i)=>{
+ const add=document.createElement('button');add.type='button';add.className='add';add.textContent='Add to order';add.dataset.name=names[i];add.setAttribute('aria-label','Add '+names[i]+' to order');
+ c.append(add,stepper(names[i]));
+});
+$('#lines').append(...cards.map((c,i)=>{
+ const li=document.createElement('li'),img=c.querySelector('img').cloneNode(),b=document.createElement('strong');
+ img.alt='';b.textContent=names[i];li.dataset.line=names[i];li.append(img,b,stepper(names[i]));return li;
+}));
+const total=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function render(){
+ const count=total();
+ document.querySelectorAll('.qty').forEach(q=>{const n=cart[q.dataset.name]||0;q.querySelector('output').textContent=n;q.lastChild.disabled=n>98;if(q.closest('.range'))q.hidden=!n});
+ document.querySelectorAll('.add').forEach(b=>b.hidden=!!cart[b.dataset.name]);
+ document.querySelectorAll('[data-line]').forEach(l=>l.hidden=!cart[l.dataset.line]);
+ $('#cart').hidden=!count;$('#cart span').textContent=count+(count===1?' station':' stations')+' in your order';
+ $('#empty').hidden=!!count;details.hidden=!count||!sent.hidden;
+ try{localStorage.setItem('order',JSON.stringify(cart))}catch{}
+}
+function change(n,by){const q=(cart[n]||0)+by;if(q>0)cart[n]=Math.min(q,99);else delete cart[n];sent.hidden=true;render()}
+document.addEventListener('click',e=>{
+ const step=e.target.closest('[data-step]'),add=e.target.closest('.add'),open=e.target.closest('[data-order]');
+ if(add){change(add.dataset.name,1);add.nextSibling.lastChild.focus()}
+ if(step){const q=step.parentNode;change(q.dataset.name,Number(step.dataset.step));if(q.hidden)q.previousSibling.focus()}
+ if(open){e.preventDefault();sent.hidden=true;render();dialog.showModal();dialog.scrollTop=0}
+ if(e.target===dialog||e.target.closest('.x'))dialog.close();
+});
+$('#browse').onclick=()=>{dialog.close();$('#stations').scrollIntoView()};
+$('#back').onclick=()=>{sent.hidden=true;render()};
+// ponytail: opens the visitor's email app; swap for a POST once the order backend exists
+details.onsubmit=e=>{
+ e.preventDefault();
+ const d=Object.fromEntries(new FormData(details)),count=total();
+ const text=['Order request: '+count+(count===1?' station':' stations'),...Object.entries(cart).map(([n,q])=>q+' x '+n),'',
+  'Name: '+d.name,'Email: '+d.email,'Phone: '+d.phone,'','Venue: '+d.venue,'Address: '+d.street+(d.unit?', '+d.unit:''),d.city+', '+d.state+' '+d.zip,...(d.notes?['','Notes: '+d.notes]:[])].join('\n');
+ sent.querySelector('textarea').value=text;sent.hidden=false;render();dialog.scrollTop=0;
+ location.href='mailto:info@snackcharge.com?subject='+encodeURIComponent('SnackCharge order request: '+d.venue)+'&body='+encodeURIComponent(text.replaceAll('\n','\r\n'));
+};
+render();
+</script>
 <!-- Elfsight AI Chatbot -->
 <script src="https://elfsightcdn.com/platform.js" async></script>
 <div class="elfsight-app-b73d60bf-1290-4940-b3be-743b322deae6" data-elfsight-app-lazy></div>
