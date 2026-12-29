@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="bolt.svg?v=2">
 <title>Power bank rentals | SnackCharge</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <header id="top"><a class="logo" href="index.html#top"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+PHBhdGggc3Ryb2tlPSIjMjIxOTNjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmZTA0MyIgZD0iTTE5IDFIMzlMMjMgMThIMzVMMyA0NEwxNSAyNEgyWiIvPjwvc3ZnPg=="> SnackCharge</a><nav><a class="about" href="about.html">About Us</a><details class="drop"><summary>Services</summary><div><a aria-current="page" href="power-banks.html">Power bank rentals</a><a href="snacks-drinks.html">Snacks &amp; drinks</a><a href="coffee.html">Fresh coffee machines</a></div></details><a href="index.html#areas">Service areas</a><a class="btn" href="index.html#request">Get started</a></nav></header>
 <script>addEventListener('pointerdown',e=>{const menu=document.querySelector('.drop');if(!menu.contains(e.target))menu.open=false})</script>
 <main>
@@ -36,7 +36,7 @@
 <li><h3>Confirm the details</h3><p>We’ll reach out within 24 hours to confirm your request and make sure the station is the right size for your venue.</p></li>
 <li><h3>Get set up</h3><p>We bring the station to your venue and set it up in less than an hour. We maintain it completely free, so you don’t need to worry about anything.</p></li>
 </ol></section>
-<section class="items" id="stations"><h2>Our charging stations</h2>
+<section class="items" id="stations" data-noun="station" data-place="Venue"><h2>Our charging stations</h2>
 <p>From 4 to 48 power banks, for counters, lobbies and outdoor spaces. Each 8,000 mAh power bank has built-in Lightning and USB-C cables.</p>
 <nav class="pills" aria-label="Station types"><a href="#tabletop">Tabletop</a><a href="#floor">Floor-standing</a><a href="#outdoor">Outdoor</a></nav>
 <div class="group" id="tabletop"><h3>Tabletop stations</h3><p>Small stations for bars, front desks and reception counters.</p><div class="item-grid">
@@ -63,103 +63,7 @@
 <nav aria-label="Services"><strong>Services</strong><a href="power-banks.html">Power bank rentals</a><a href="snacks-drinks.html">Snacks &amp; drinks</a><a href="coffee.html">Coffee machines</a></nav>
 <nav aria-label="Company"><strong>Company</strong><a href="about.html">About Us</a><a href="index.html#request">Contact us</a><a href="mailto:info@snackcharge.com">info@snackcharge.com</a></nav>
 <div class="legal"><span>© 2026 SnackCharge LLC. All rights reserved.</span><a href="service-policy.html">Service Policy</a><a href="privacy.html">Privacy Policy</a></div></footer>
-<div class="cart" id="cart" hidden><span role="status"></span><button type="button" data-order>Review request</button></div>
-<dialog id="order" aria-labelledby="order-title">
-<div class="top"><h2 id="order-title">Your request</h2><button type="button" class="x" aria-label="Close">×</button></div>
-<div id="empty"><p>You haven’t picked a station yet.</p><button type="button" id="browse">See charging stations</button></div>
-<ul id="lines"></ul>
-<form id="details"><p>No account or payment needed. We’ll reach out within 24 hours to confirm your request. We currently serve Greater Philadelphia and the Washington, DC area.</p>
-<fieldset><legend>Your details</legend>
-<label class="wide"><span>Name <b class="star" aria-hidden="true">*</b></span><input required name="name" maxlength="100" autocomplete="name"></label>
-<label><span>Email <b class="star" aria-hidden="true">*</b></span><input required name="email" maxlength="254" type="email" autocomplete="email"></label>
-<label><span>Phone <b class="star" aria-hidden="true">*</b></span><input required name="phone" maxlength="40" type="tel" autocomplete="tel" minlength="7"></label></fieldset>
-<fieldset><legend>Venue</legend>
-<label class="wide"><span>Venue name <b class="star" aria-hidden="true">*</b></span><input required name="venue" maxlength="120" autocomplete="organization"></label>
-<label class="wide"><span>Street address <b class="star" aria-hidden="true">*</b></span><input required name="street" maxlength="160" autocomplete="address-line1"></label>
-<div class="pair wide"><label>Suite or unit<input name="unit" maxlength="60" autocomplete="address-line2"></label>
-<label><span>ZIP code <b class="star" aria-hidden="true">*</b></span><input required name="zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" title="5-digit ZIP code"></label></div>
-<div class="pair wide"><label><span>City <b class="star" aria-hidden="true">*</b></span><input required name="city" maxlength="80" autocomplete="address-level2"></label>
-<label><span>State <b class="star" aria-hidden="true">*</b></span><input required name="state" maxlength="40" autocomplete="address-level1"></label></div>
-<label class="wide">Notes<textarea name="notes" maxlength="2000"></textarea></label></fieldset>
-<button>Send request</button></form>
-<div id="done" hidden><h3>Request sent</h3><p>Thanks! We’ll reach out within 24 hours to confirm the details.</p><p id="mailed">We emailed a confirmation to <strong></strong>. If you don’t see it, check your spam folder.</p><button type="button" id="finish">Done</button></div>
-<div id="sent" hidden><h3>One last step</h3><p>Press send in your email app to finish. We’ll reach out within 24 hours to confirm your request.</p><p>If your email app didn’t open, send the text below to <a href="mailto:info@snackcharge.com">info@snackcharge.com</a>.</p><textarea readonly aria-label="Request ready to copy"></textarea><button type="button" id="back">Edit request</button></div>
-</dialog>
-<script>
-const $=s=>document.querySelector(s),dialog=$('#order'),details=$('#details'),sent=$('#sent'),done=$('#done'),cards=[...document.querySelectorAll('.card')];
-const names=cards.map(c=>c.querySelector('h4').textContent);
-let cart={};
-try{const saved=JSON.parse(localStorage.getItem('order'))||{};for(const n of names)if(Number.isInteger(saved[n])&&saved[n]>0&&saved[n]<100)cart[n]=saved[n]}catch{}
-const stepper=n=>{
- const d=document.createElement('div');d.className='qty';d.dataset.name=n;
- d.innerHTML=`<button type="button" data-step="-1" aria-label="Remove one ${n}">−</button><output></output><button type="button" data-step="1" aria-label="Add one ${n}">+</button>`;
- return d;
-};
-cards.forEach((c,i)=>{
- const add=document.createElement('button');add.type='button';add.className='btn add';add.textContent='Add to request';add.dataset.name=names[i];add.setAttribute('aria-label','Add '+names[i]+' to request');
- c.append(add,stepper(names[i]));
-});
-$('#lines').append(...cards.map((c,i)=>{
- const li=document.createElement('li'),img=c.querySelector('img').cloneNode(),b=document.createElement('strong');
- img.alt='';b.textContent=names[i];li.dataset.line=names[i];li.append(img,b,stepper(names[i]));return li;
-}));
-const total=()=>Object.values(cart).reduce((a,b)=>a+b,0);
-function render(){
- const count=total();
- document.querySelectorAll('.qty').forEach(q=>{const n=cart[q.dataset.name]||0;q.querySelector('output').textContent=n;q.lastChild.disabled=n>98;if(q.closest('.card'))q.hidden=!n});
- document.querySelectorAll('.add').forEach(b=>b.hidden=!!cart[b.dataset.name]);
- document.querySelectorAll('[data-line]').forEach(l=>l.hidden=!cart[l.dataset.line]);
- $('#cart').hidden=!count;$('#cart span').textContent=count+(count===1?' station':' stations')+' added';
- $('#empty').hidden=!!count||!done.hidden;details.hidden=!count||!sent.hidden;
- try{localStorage.setItem('order',JSON.stringify(cart))}catch{}
-}
-function change(n,by){const q=(cart[n]||0)+by;if(q>0)cart[n]=Math.min(q,99);else delete cart[n];sent.hidden=done.hidden=true;render()}
-document.addEventListener('click',e=>{
- const step=e.target.closest('[data-step]'),add=e.target.closest('.add'),open=e.target.closest('[data-order]');
- if(add){change(add.dataset.name,1);add.nextSibling.lastChild.focus()}
- if(step){const q=step.parentNode;change(q.dataset.name,Number(step.dataset.step));if(q.hidden)q.previousSibling.focus()}
- if(open){e.preventDefault();sent.hidden=done.hidden=true;render();dialog.showModal();dialog.scrollTop=0}
- if(e.target===dialog||e.target.closest('.x'))dialog.close();
-});
-$('#browse').onclick=()=>{dialog.close();$('#stations').scrollIntoView()};
-$('#finish').onclick=()=>dialog.close();
-$('#back').onclick=()=>{sent.hidden=true;render()};
-const tabs=[...document.querySelectorAll('.pills a')];
-const show=hash=>tabs.forEach(a=>{const on=a.hash===hash;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');$(a.hash).hidden=!on});
-tabs.forEach(a=>a.onclick=e=>{e.preventDefault();show(a.hash)});
-show(tabs.some(a=>a.hash===location.hash)?location.hash:tabs[0].hash);
-// Fills city and state from the ZIP code, never over something the visitor typed. If the lookup fails, they type it.
-const {zip,city,state}=details.elements,filled=new Map([[city,''],[state,'']]);
-zip.oninput=async()=>{
- for(const [box,was] of filled)if(box.value===was){box.value='';filled.set(box,'')}
- const code=zip.value;
- if(!/^\d{5}$/.test(code))return;
- try{
-  const place=(await (await fetch('https://api.zippopotam.us/us/'+code,{signal:AbortSignal.timeout(5000)})).json()).places[0];
-  if(zip.value===code)for(const [box,key] of [[city,'place name'],[state,'state abbreviation']])if(!box.value){box.value=place[key];filled.set(box,place[key])}
- }catch{}
-};
-// Sends to worker/request.js. If that fails, falls back to the visitor's own email app so no request is lost.
-details.onsubmit=async e=>{
- e.preventDefault();
- const d=Object.fromEntries(new FormData(details)),count=total(),button=details.querySelector('button');
- const text=['Station request: '+count+(count===1?' station':' stations'),...Object.entries(cart).map(([n,q])=>q+' x '+n),'',
-  'Name: '+d.name,'Email: '+d.email,'Phone: '+d.phone,'','Venue: '+d.venue,'Address: '+d.street+(d.unit?', '+d.unit:''),d.city+', '+d.state+' '+d.zip,...(d.notes?['','Notes: '+d.notes]:[])].join('\n');
- button.disabled=true;button.textContent='Sending…';
- try{
-  const r=await fetch('https://api.snackcharge.com/',{method:'POST',body:JSON.stringify({...d,stations:cart}),signal:AbortSignal.timeout(15000)});
-  if(!r.ok)throw r.status;
-  const {confirmed}=await r.json();
-  $('#mailed').hidden=!confirmed;$('#mailed strong').textContent=d.email;
-  cart={};details.reset();done.hidden=false;render();
- }catch{
-  sent.querySelector('textarea').value=text;sent.hidden=false;render();
-  location.href='mailto:info@snackcharge.com?subject='+encodeURIComponent('SnackCharge station request: '+d.venue)+'&body='+encodeURIComponent(text.replaceAll('\n','\r\n'));
- }
- button.disabled=false;button.textContent='Send request';dialog.scrollTop=0;
-};
-render();
-</script>
+<script src="request.js?v=1"></script>
 <!-- Elfsight AI Chatbot -->
 <script src="https://elfsightcdn.com/platform.js" async></script>
 <div class="elfsight-app-b73d60bf-1290-4940-b3be-743b322deae6" data-elfsight-app-lazy></div>
