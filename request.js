@@ -1,11 +1,12 @@
 // Shared by power-banks.html, snacks-drinks.html and coffee.html: pill tabs, Add to request, and the request form.
 // A page needs one <section class="items" data-noun data-place> with .pills and .card articles.
 const $=s=>document.querySelector(s),section=$('.items'),noun=section.dataset.noun,place=section.dataset.place,list=section.querySelector('h2').textContent.replace('Our ','');
-document.body.insertAdjacentHTML('beforeend',`<div class="cart" id="cart" hidden><span role="status"></span><button type="button" data-order>Review request</button></div>
+document.body.insertAdjacentHTML('beforeend',`<div class="cart" id="cart" hidden><span role="status"></span><button type="button" class="clear" data-clear>Clear</button><button type="button" data-order>Review request</button></div>
 <dialog id="order" aria-labelledby="order-title">
 <div class="top"><h2 id="order-title">Your request</h2><button type="button" class="x" aria-label="Close">×</button></div>
 <div id="empty"><p>You haven’t picked a ${noun} yet.</p><button type="button" id="browse">See ${list}</button></div>
 <ul id="lines"></ul>
+<button type="button" class="clear" id="clear-all" data-clear>Clear all</button>
 <form id="details"><p>No account or payment needed. We’ll reach out within 24 hours to confirm your request. We currently serve Greater Philadelphia and the Washington, DC area.</p>
 <fieldset><legend>Your details</legend>
 <label class="wide"><span>Name <b class="star" aria-hidden="true">*</b></span><input required name="name" maxlength="100" autocomplete="name"></label>
@@ -43,8 +44,9 @@ cards.forEach((c,i)=>{
  c.append(add,stepper(names[i]));
 });
 $('#lines').append(...all.map(n=>{
- const li=document.createElement('li'),img=new Image,b=document.createElement('strong');
- img.alt='';if(pics[n])img.src=pics[n];else img.style.visibility='hidden';b.textContent=n;li.dataset.line=n;li.append(img,b,stepper(n));return li;
+ const li=document.createElement('li'),img=new Image,b=document.createElement('strong'),info=document.createElement('div'),x=document.createElement('button');
+ x.type='button';x.className='clear';x.dataset.remove=n;x.textContent='Remove';x.setAttribute('aria-label','Remove '+n);info.append(b,x);
+ img.alt='';if(pics[n])img.src=pics[n];else img.style.visibility='hidden';b.textContent=n;li.dataset.line=n;li.append(img,info,stepper(n));return li;
 }));
 const total=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 function render(){
@@ -52,15 +54,16 @@ function render(){
  document.querySelectorAll('.qty').forEach(q=>{const n=cart[q.dataset.name]||0;q.querySelector('output').textContent=n;q.lastChild.disabled=n>98;if(q.closest('.card'))q.hidden=!n});
  document.querySelectorAll('.add').forEach(b=>b.hidden=!!cart[b.dataset.name]);
  document.querySelectorAll('[data-line]').forEach(l=>l.hidden=!cart[l.dataset.line]);
- $('#cart').hidden=!count;$('#cart span').textContent=count+' '+word(count)+' added';
- $('#empty').hidden=!!count||!done.hidden;details.hidden=!count||!sent.hidden;
+ $('#cart').hidden=!count;$('#cart span').innerHTML=count+' '+word(count)+'<span class="wide-only"> added</span>';
+ $('#clear-all').hidden=!count||!sent.hidden;$('#empty').hidden=!!count||!done.hidden;details.hidden=!count||!sent.hidden;
  try{localStorage.setItem('order',JSON.stringify(cart));localStorage.setItem('order-pics',JSON.stringify(pics))}catch{}
 }
 function change(n,by){const q=(cart[n]||0)+by;if(q>0)cart[n]=Math.min(q,99);else delete cart[n];sent.hidden=done.hidden=true;render()}
 document.addEventListener('click',e=>{
- const step=e.target.closest('[data-step]'),add=e.target.closest('.add'),open=e.target.closest('[data-order]');
+ const step=e.target.closest('[data-step]'),add=e.target.closest('.add'),open=e.target.closest('[data-order]'),remove=e.target.closest('[data-remove]'),clear=e.target.closest('[data-clear]');
  if(add){change(add.dataset.name,1);add.nextSibling.lastChild.focus()}
  if(step){const q=step.parentNode;change(q.dataset.name,Number(step.dataset.step));if(q.hidden)q.previousSibling.focus()}
+ if(remove||clear){if(remove)delete cart[remove.dataset.remove];else cart={};sent.hidden=done.hidden=true;render();(dialog.open?total()?$('.x'):$('#browse'):tabs[0]).focus({preventScroll:true})}
  if(open){e.preventDefault();sent.hidden=done.hidden=true;render();dialog.showModal();dialog.scrollTop=0}
  if(e.target===dialog||e.target.closest('.x'))dialog.close();
 });
