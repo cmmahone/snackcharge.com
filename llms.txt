@@ -1,0 +1,157 @@
+# SnackCharge
+
+> SnackCharge places power bank rental stations, snack and drink vending machines, cold food machines and fresh coffee machines in businesses across Greater Philadelphia and the Washington, DC area. It costs the business $0 to have a machine placed, set up, maintained and stocked. The people who use the machine pay for what they use. Every new machine starts with a 90-day risk-free trial.
+
+Base URL: https://snackcharge.com/
+
+### Key facts
+
+- Company: SnackCharge LLC
+- Website: https://snackcharge.com
+- Email: info@snackcharge.com
+- Reply time: within 24 hours
+- Service area: Greater Philadelphia and the Washington, DC area, with multiple locations in operation
+- Services: power bank rentals, snack and drink vending, cold food vending, fresh coffee vending
+- Cost to the business: $0 for placement, setup, maintenance and stocking
+- Minimum number of employees: none
+- What the business provides: the space, a power outlet and the electricity the machine uses
+- Trial: 90 days, starting the day the machine is set up, with no commitment
+- After the trial: a 6-month or 1-year agreement, or SnackCharge takes the machine back
+
+### Service areas
+
+Greater Philadelphia:
+
+- Philadelphia (Philadelphia County), Pennsylvania
+- Montgomery County, Pennsylvania
+- Chester County, Pennsylvania
+
+Washington, DC area:
+
+- Washington, DC
+- Montgomery County, Maryland
+- Prince George's County, Maryland
+- Alexandria, Virginia
+- Fairfax County, Virginia
+
+### Who each service is for
+
+- Power bank rentals: coffee shops, bars, salons, indoor play areas, lobbies, venues and events
+- Snack, drink and cold food machines: any business that wants food and drinks on site for staff or customers
+- Coffee machines: offices and other businesses with staff and visitors
+
+SnackCharge works with spaces of all sizes, from small offices to busy venues.
+
+### Power bank rentals
+
+A customer scans the code on the station, takes the power bank that unlocks and plugs in their phone. They can charge wherever they are sitting and keep using their phone, then return the power bank when they are done.
+
+- Phones: built-in Lightning and USB-C cables work with iPhones and most recent Android phones
+- Power bank capacity: 8,000 mAh
+- Payment: card, Apple Pay or Google Pay
+- Setup: less than an hour
+- Screens: a business can show its own promotions on any station with a screen
+- What it does for the business: customers with a low battery can stay longer, and staff can keep their own chargers
+
+Stations (W = width, D = depth, H = height):
+
+| Station | Type | Power banks | Screen | Size |
+|---|---|---|---|---|
+| Mini 5 | Tabletop | 5 | None | 8.1 in W × 4.8 in D × 5.7 in H |
+| Mini 6 | Tabletop | 6 | None | 12.2 in W × 5.9 in D × 6.1 in H |
+| Tabletop 4 | Tabletop | 4 | 10.1 in | 9.4 in W × 8.7 in D × 5.9 in H without the screen |
+| Tabletop 8 | Tabletop | 8 | 10.1 in | 9.4 in W × 8.7 in D × 9.3 in H without the screen |
+| Tabletop 12 | Tabletop | 12 | 10.1 in | 9.4 in W × 8.7 in D × 12.1 in H without the screen |
+| Tabletop 16 | Tabletop | 16 | 10.1 in | 9.4 in W × 8.7 in D × 14.8 in H without the screen |
+| Floor 24 | Floor-standing | 24 | 23.8 in | 14 in W × 17.7 in D × 5 ft 11 in H |
+| Floor 32 | Floor-standing | 32 | 43 in | 23 in W × 15.7 in D × 6 ft 9 in H |
+| Floor 48 | Floor-standing | 48 | 43 in | 23 in W × 15.7 in D × 6 ft 9 in H |
+| Outdoor 24 | Outdoor, floor-standing | 24 | 23.8 in | 19.7 in W × 16.5 in D × 6 ft 1 in H |
+| Outdoor 48 | Outdoor, floor-standing | 48 | 43 in | 24.4 in W × 19.3 in D × 7 ft 1 in H |
+
+### Snack, drink and cold food machines
+
+SnackCharge brings the snacks and drinks, keeps the machine stocked, maintains it and handles refunds. People can see what is in the machine before they buy.
+
+- Payment at the combo and cold food vending machines: tap a card or phone, or use cash. The Combo 29 Cashless is the cashless model.
+- Payment at the glass door cooler: people tap a card or phone to unlock the door and take as many items as they want. The cooler uses AI to detect what they took and charges them for those items automatically.
+
+| Machine | Type | Capacity | Selection | Size |
+|---|---|---|---|---|
+| Combo 24 | Snacks and cold drinks | 234 items | 24 choices | 29.5 in W × 38 in D × 6 ft H |
+| Combo 29 | Snacks and cold drinks | 353 items | 29 choices | 34.8 in W × 31.3 in D × 6 ft 3 in H |
+| Combo 29 Cashless | Snacks and cold drinks | 353 items | 29 choices | 34.5 in W × 31.3 in D × 6 ft 3 in H |
+| Cold food 27 | Cold food and drinks | 178 items | 27 choices | 29.5 in W × 38 in D × 6 ft H |
+| Cold food 33 | Cold food and drinks | 174 items | 33 choices | 41 in W × 38 in D × 6 ft H |
+| Glass door cooler | Cold food and drinks | 5 shelves | Drinks and cold food | 29.5 in W × 27.9 in D × 6 ft 7 in H |
+
+### Fresh coffee machines
+
+Each person chooses a drink, pays and gets a cup made when they order it. Nobody in the office has to brew or wash a pot.
+
+- Payment: tap a card or phone
+- Hot drinks include Americano, Italian espresso, hot cocoa, latte, cappuccino and mocha
+- Cold drinks include vanilla latte, matcha green tea, white mocha, fruit refresher, chai and more. Cold drinks come from the Hot and Iced Coffee machine.
+- The drink menu can vary by machine
+
+| Machine | Type | Capacity | Selection | Size |
+|---|---|---|---|---|
+| Countertop Coffee | Countertop | Up to 150 cups | 11 hot drinks | 16.4 in W × 18.2 in D × 30.2 in H |
+| Floor Coffee | Floor-standing | Up to 160 cups | 20 drinks | 28.9 in W × 31.1 in D × 6 ft 4 in H |
+| Hot and Iced Coffee | Floor-standing | 180 cups | 20+ hot and iced drinks | 42.5 in W × 31.3 in D × 6 ft 4 in H |
+
+### How to get started
+
+1. Send a request on the website or email info@snackcharge.com. It is fine not to have picked a machine yet.
+2. SnackCharge replies within 24 hours to confirm the details and check that the machine is the right size for the space.
+3. SnackCharge brings the machine, sets it up and looks after it.
+
+A request asks for a name, an email or phone number, the street address and the ZIP code.
+
+### Common questions
+
+**What does it cost my business?** $0 to place, set up, maintain and stock the machine. Your business provides the outlet and pays for the electricity the machine uses.
+
+**Who pays?** The people who rent a power bank or buy a snack, drink or coffee pay at the machine.
+
+**Is there a minimum number of employees?** No.
+
+**How much do power banks, snacks, drinks and coffee cost?** Prices can vary by location. Email info@snackcharge.com to ask about yours.
+
+**Do I have to sign a long contract?** The first 90 days are a trial with no commitment. If you want to keep the machine, you choose a 6-month or 1-year agreement, and it starts only when you say yes.
+
+**What if it isn't right for my space?** Tell SnackCharge during the trial and they will take the machine back.
+
+**Who stocks and maintains the machine?** SnackCharge does.
+
+**Who handles refunds?** SnackCharge does. Email info@snackcharge.com.
+
+**Can I have more than one service?** Send a consultation request and SnackCharge will talk through what fits your space.
+
+**Where does SnackCharge operate?** In Philadelphia and in Montgomery and Chester Counties in Pennsylvania; in Washington, DC; in Montgomery and Prince George's Counties in Maryland; and in Alexandria and Fairfax County in Virginia.
+
+**How does the glass door cooler work?** People tap a card or phone to unlock the door, take what they want and close it. The cooler uses AI to detect what they took and charges them for those items automatically.
+
+**Which machine should I choose?** Tell SnackCharge where you are located and who uses the space, and they will help you pick the type and size.
+
+### Notes on accuracy
+
+- Machine pictures on the website are examples. The machine you receive may look different.
+- Prices for power bank rentals, snacks, drinks and coffee can vary by location, so this page does not list them.
+
+## Services
+
+- [Power bank rentals](https://snackcharge.com/power-banks.html): How renting works, benefits for venues, and all 11 stations with sizes
+- [Snacks and drinks](https://snackcharge.com/snacks-drinks.html): Combo, cold food and cooler machines with capacities and sizes
+- [Fresh coffee machines](https://snackcharge.com/coffee.html): Countertop and floor-standing coffee machines with capacities and sizes
+
+## Company
+
+- [Home](https://snackcharge.com/): Overview of the services and service areas
+- [Request a consultation](https://snackcharge.com/#request): Form to ask for a machine or advice
+- [About us](https://snackcharge.com/about.html): What SnackCharge does and why
+
+## Policies
+
+- [Service policy](https://snackcharge.com/service-policy.html): Costs, electricity, the 90-day trial and agreements
+- [Privacy policy](https://snackcharge.com/privacy.html): What the website collects and who handles it
