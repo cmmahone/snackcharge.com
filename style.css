@@ -57,4 +57,5 @@ dialog .top{display:flex;justify-content:space-between;align-items:center;gap:16
 #lines{list-style:none;padding:0;margin:20px 0 0}#lines li{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid #e6dfcc}#lines img{width:58px;height:62px;object-fit:contain}#lines strong{flex:1;font-size:18px}#lines .qty{margin:0;gap:6px}#lines .qty button{width:42px;height:42px}
 #details{gap:22px;border-top:1px solid #e6dfcc;padding-top:20px}fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}legend{font-size:22px;font-weight:900;letter-spacing:-.04em;margin-bottom:12px}.wide{grid-column:1/-1}dialog label{align-content:start}dialog input,dialog textarea{border:1px solid #a79fb8}dialog textarea{height:96px}#sent textarea{height:260px;margin-bottom:16px}#sent h3{margin-top:26px}
 @media(max-width:550px){dialog{max-height:100dvh;height:100dvh;border-radius:0;margin:0}fieldset{grid-template-columns:1fr}}
-.pair{display:grid;grid-template-columns:2fr 3fr;gap:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.star{color:#ff8a80}
