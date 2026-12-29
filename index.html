@@ -2,35 +2,7 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="bolt.svg?v=2">
 <title>SnackCharge | Vending, coffee &amp; power bank rentals</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#fffbed;color:#22193c;font:17px/1.5 Arial,sans-serif}
-header,section,footer{padding:clamp(48px,7vw,110px) max(6vw,(100vw - 1280px)/2)}
-header,nav,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-header,footer{padding-block:22px}header,.hero,#request{background:#5030ce;color:#fffbed}
-a{color:inherit;text-decoration:none;font-weight:bold}a:hover{text-decoration:underline}
-.logo{font-size:clamp(22px,2.4vw,38px);font-weight:1000;font-style:italic;letter-spacing:-.07em}
-.logo img{width:1em;height:1.1em;vertical-align:-.18em}b{color:#ffe44e}
-.btn,button{display:inline-block;background:#ffe44e;color:#22193c;border:none;padding:15px 23px;border-radius:40px;font:bold 16px Arial;cursor:pointer}
-.btn:hover,button:hover{background:white;text-decoration:none}
-.hero,#request,.region{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:4vw}
-.hero{padding-top:4vw}
-h1,h2,h3{line-height:.99;letter-spacing:-.06em;margin:0;font-weight:900}
-h1{font-size:clamp(48px,6.2vw,95px)}h2{font-size:clamp(40px,5vw,76px)}h3{font-size:32px}
-p{max-width:47ch;margin:1.2em 0;font-size:clamp(17px,1.4vw,22px)}
-small{display:block;text-transform:uppercase;letter-spacing:.12em;font:bold 13px monospace;margin-bottom:22px}
-.actions{justify-content:flex-start;margin-top:32px}
-svg{width:100%;display:block}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:45px}
-article{padding:28px 0;border-top:3px solid}article{display:flex;flex-direction:column}article a{margin-top:auto}article ul{padding-left:1.15em;margin:20px 0 28px}article li+li{margin-top:14px}article li::marker{color:#5030ce}article svg{width:82px;margin-bottom:26px}
-.region{background:#ffe44e}.region p{margin:0}
-form{display:grid;gap:14px}label{display:grid;gap:5px;font-weight:bold}
-input,select,textarea{width:100%;min-width:0;font:16px Arial;padding:14px;border-radius:9px;background:white;border:0;color:#22193c}
-form p{margin:0;font-size:15px}textarea{height:158px}footer{font-size:14px}
-@media(max-width:830px){.hero,#request,.region,.cards{grid-template-columns:1fr;gap:26px}nav a:not(.btn):not(.about){display:none}header{gap:6px}header .btn{padding:12px;font-size:14px}.hero{padding-top:48px}.hero>svg{max-width:450px;margin:auto}.cards{gap:0}article{padding:24px 0}.actions{gap:18px}h1{font-size:clamp(42px,10vw,72px)}}
-nav a[aria-current]{color:#ffe44e;text-decoration:underline;text-underline-offset:6px}
-@media(max-width:550px){header nav{gap:12px;font-size:14px}header .btn{padding:10px}header{gap:12px}}
-@media(max-width:425px){header nav{width:100%}}
-</style>
+<link rel="stylesheet" href="style.css">
 <header id="top"><a class="logo" href="#top"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+PHBhdGggc3Ryb2tlPSIjMjIxOTNjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmZTA0MyIgZD0iTTE5IDFIMzlMMjMgMThIMzVMMyA0NEwxNSAyNEgyWiIvPjwvc3ZnPg=="> SnackCharge</a><nav><a class="about" href="about.html">About Us</a><a href="#services">Services</a><a href="#areas">Service areas</a><a class="btn" href="#request">Get started ↗</a></nav></header>
 <main>
 <section class="hero"><div>
@@ -59,13 +31,13 @@ nav a[aria-current]{color:#ffe44e;text-decoration:underline;text-underline-offse
 </svg></section>
 <section id="services"><small>01 / Services</small><h2>What does your space need?</h2>
 <div class="cards">
-<article><svg viewBox="0 0 75 65" aria-hidden="true"><rect x="14" y="3" width="43" height="59" rx="8" stroke="#211939" stroke-width="4" fill="#5030ce"/><path fill="#ffe44e" d="M37 10L22 36H34L30 54 49 26H37Z"/></svg><h3>Power bank rentals</h3><ul><li><strong>Keep guests on site.</strong> Guests can rent a portable charger and keep using their phones without leaving to recharge.</li><li><strong>Encourage extra purchases.</strong> Guests who stay longer may grab another drink or snack.</li></ul><a href="#request" data-kind="3">Ask about rentals ↗</a></article>
-<article><svg viewBox="0 0 75 65" aria-hidden="true"><use href="#can" x="40" y="4" color="#95e4cd"/><use href="#bag" x="2" y="8" color="#ff865f"/></svg><h3>Snacks &amp; drinks</h3><ul><li><strong>Make breaks easy.</strong> Staff and guests can pick up a snack between meetings or events.</li><li><strong>Keep drinks close.</strong> Visitors can grab a drink without leaving your building.</li></ul><a href="#request" data-kind="1">Request a vending station ↗</a></article>
-<article><svg viewBox="0 0 75 65" aria-hidden="true"><path d="M12 20H57V43Q57 62 34 62T12 43ZM57 25Q83 25 57 47" fill="#ffe44e" stroke="#211939" stroke-width="4"/><path d="M23 15Q15 8 24 2M39 15Q31 8 40 2" stroke="#5030ce" stroke-width="4" fill="none"/></svg><h3>Fresh coffee</h3><ul><li><strong>Welcome guests.</strong> The aroma of fresh coffee makes a visit feel more inviting.</li><li><strong>Refuel on site.</strong> Guests and staff can enjoy a rich, hot cup without leaving your venue.</li></ul><a href="#request" data-kind="2">Discuss coffee service ↗</a></article>
+<article><svg viewBox="0 0 75 65" aria-hidden="true"><rect x="14" y="3" width="43" height="59" rx="8" stroke="#211939" stroke-width="4" fill="#5030ce"/><path fill="#ffe44e" d="M37 10L22 36H34L30 54 49 26H37Z"/></svg><h3>Power bank rentals</h3><ul><li><strong>Keep guests on site.</strong> Guests can rent a portable charger and keep using their phones without leaving to recharge.</li><li><strong>Encourage extra purchases.</strong> Guests who stay longer may grab another drink or snack.</li></ul><a class="more" href="power-banks.html">See details →</a><a href="#request" data-kind="3">Ask about rentals ↗</a></article>
+<article><svg viewBox="0 0 75 65" aria-hidden="true"><use href="#can" x="40" y="4" color="#95e4cd"/><use href="#bag" x="2" y="8" color="#ff865f"/></svg><h3>Snacks &amp; drinks</h3><ul><li><strong>Make breaks easy.</strong> Staff and guests can pick up a snack between meetings or events.</li><li><strong>Keep drinks close.</strong> Visitors can grab a drink without leaving your building.</li></ul><a class="more" href="snacks-drinks.html">See details →</a><a href="#request" data-kind="1">Request a vending station ↗</a></article>
+<article><svg viewBox="0 0 75 65" aria-hidden="true"><path d="M12 20H57V43Q57 62 34 62T12 43ZM57 25Q83 25 57 47" fill="#ffe44e" stroke="#211939" stroke-width="4"/><path d="M23 15Q15 8 24 2M39 15Q31 8 40 2" stroke="#5030ce" stroke-width="4" fill="none"/></svg><h3>Fresh coffee machines</h3><ul><li><strong>Welcome guests.</strong> The aroma of fresh coffee makes a visit feel more inviting.</li><li><strong>Refuel on site.</strong> Guests and staff can enjoy a rich, hot cup without leaving your venue.</li></ul><a class="more" href="coffee.html">See details →</a><a href="#request" data-kind="2">Request a coffee machine ↗</a></article>
 </div></section>
 <section class="region" id="areas"><div><small>02 / Service areas</small><h2>From small offices to busy venues.</h2></div><p>SnackCharge operates at multiple locations across Greater Philadelphia and the Washington, DC area. Tell us where you’re located and who uses your space.</p></section>
 <section id="request"><div><small>03 / Get started</small><h2>Let’s talk about<br><b>your location.</b></h2><p>Choose a service or start with a consultation if you’re still weighing the options.</p></div>
-<form id="inquiry"><label>What do you need?<select id="kind" name="service"><option>Consultation</option><option>Vending station</option><option>Coffee service</option><option>Power bank rentals</option></select></label>
+<form id="inquiry"><label>What do you need?<select id="kind" name="service"><option>Consultation</option><option>Vending station</option><option>Coffee vending machine</option><option>Power bank rentals</option></select></label>
 <label>Office or venue<input required name="place" placeholder="Location name"></label>
 <label>City and state or district<input required name="city" placeholder="City, state or DC"></label>
 <label>Contact email<input required name="email" type="email" autocomplete="email"></label>
