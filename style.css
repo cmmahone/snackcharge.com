@@ -44,5 +44,5 @@ article .head{margin-top:0}
 .range article{background:#fff;border:1px solid #e6dfcc;border-radius:18px;padding:26px}.range img{width:100%;height:290px;object-fit:contain;margin-bottom:24px}
 h4{font-size:25px;letter-spacing:-.04em;line-height:1.1;margin:0 0 14px}
 dl{display:grid;grid-template-columns:auto 1fr;margin:0;font-size:15px}dt,dd{margin:0;padding:10px 0;border-top:1px solid #e6dfcc}dt{color:#6a6280;padding-right:16px}dd{font-weight:bold;text-align:right;text-wrap:balance}
-.lineup .credit{margin-top:32px}.setup{background:#5030ce;color:#fffbed}
+.lineup .credit{margin-top:32px}.setup{background:#5030ce;color:#fffbed}.setup li::before{background:#ffe44e;color:#22193c}
 @media(max-width:830px){.how ol{grid-template-columns:1fr;gap:34px}.jump{flex-wrap:wrap}.group{margin-top:54px}}
