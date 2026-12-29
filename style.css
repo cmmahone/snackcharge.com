@@ -37,7 +37,7 @@ article .head{margin-top:0}
 @media(hover:hover){.drop:hover>div,.drop:focus-within>div{display:block}.drop>a::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}}
 .drop>div a+a{margin-top:-1px}
 .how{background:#ffe44e}.how ol{list-style:none;counter-reset:s;padding:0;margin:45px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-.how li{counter-increment:s}.how li::before{content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#5030ce;color:#fffbed;font-size:23px;font-weight:900;margin-bottom:22px}.how li p{font-size:17px;margin:14px 0 0}
+.how li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:12px 10px;align-items:center;align-content:start}.how li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#5030ce;color:#fffbed;font-size:15px;font-weight:900}.how li h3{font-size:28px;margin:0}.how li p{grid-column:1/-1;font-size:17px;margin:0}
 .jump{justify-content:flex-start;gap:10px;margin-top:32px}.jump a{border:2px solid;border-radius:40px;padding:10px 18px;font-size:15px}.jump a:hover{background:#5030ce;border-color:#5030ce;color:#fffbed;text-decoration:none}
 .group{margin-top:72px;scroll-margin-top:24px}.group>h3{font-size:clamp(30px,3vw,42px)}.group>p{margin:12px 0 28px}
 .range{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
