@@ -38,9 +38,12 @@
 <section class="region" id="areas"><div><small>02 / Service areas</small><h2>From small offices to busy venues.</h2></div><p>SnackCharge operates at multiple locations across Greater Philadelphia and the Washington, DC area. Tell us where you’re located and who uses your space.</p></section>
 <section id="request"><div><small>03 / Get started</small><h2>Let’s talk about<br><b>your location.</b></h2><p>Choose a service or start with a consultation if you’re still weighing the options.</p></div>
 <form id="inquiry"><label>What do you need?<select id="kind" name="service"><option>Consultation</option><option>Vending station</option><option>Coffee vending machine</option><option>Power bank rentals</option></select></label>
-<label>Office or venue<input required name="place" maxlength="120" placeholder="Location name"></label>
-<label>City and state or district<input required name="city" maxlength="80" placeholder="City, state or DC"></label>
-<label>Contact email<input required name="email" maxlength="254" type="email" autocomplete="email"></label>
+<label>Name<input required name="name" maxlength="100" autocomplete="name"></label>
+<label>Email or phone<input required name="contact" inputmode="email" maxlength="254" autocomplete="email"></label>
+<label>Street address<input required name="street" maxlength="160" autocomplete="address-line1"></label>
+<label>Apartment, suite or unit (optional)<input name="unit" maxlength="60" autocomplete="address-line2"></label>
+<div class="pair"><label>ZIP code<input required name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" title="5-digit ZIP code" autocomplete="postal-code"></label>
+<label>City and state<input name="city" maxlength="120" placeholder="Fills in from ZIP"></label></div>
 <button>Send request</button><p id="status" role="status">We’ll reach out within 24 hours. Or write to us at <a href="mailto:info@snackcharge.com">info@snackcharge.com</a>.</p>
 <textarea readonly hidden aria-label="Request ready to copy" id="draft"></textarea></form></section>
 </main><footer><a href="#top" class="logo"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+PHBhdGggc3Ryb2tlPSIjMjIxOTNjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmZTA0MyIgZD0iTTE5IDFIMzlMMjMgMThIMzVMMyA0NEwxNSAyNEgyWiIvPjwvc3ZnPg=="> SnackCharge</a><a href="about.html">About Us</a><a href="#top">Back to top ↑</a></footer>
@@ -49,20 +52,35 @@ const form=document.querySelector('#inquiry'),service=document.querySelector('#k
 document.querySelectorAll('[data-kind]').forEach(a=>a.onclick=()=>{service.selectedIndex=Number(a.dataset.kind)});
 const wanted=new URLSearchParams(location.search).get('service');
 if(/^[0-3]$/.test(wanted))service.selectedIndex=Number(wanted);
-form.oninput=()=>output.hidden=true;
+const {contact,zip,city}=form.elements;
+let filled='';
+form.oninput=async e=>{
+ output.hidden=true;
+ const v=contact.value.trim(),ok=v.includes('@')?/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(v):v.replace(/\D/g,'').length>9&&v.length<41;
+ contact.setCustomValidity(!v||ok?'':'Enter an email address or a 10-digit phone number.');
+ if(e?.target!==zip)return;
+ // A city the visitor typed is never replaced. If the lookup fails, the ZIP code alone is enough to send.
+ if(city.value===filled)city.value=filled='';
+ const code=zip.value;
+ if(city.value||!/^\d{5}$/.test(code))return;
+ try{
+  const place=(await (await fetch('https://api.zippopotam.us/us/'+code,{signal:AbortSignal.timeout(5000)})).json()).places[0];
+  if(zip.value===code&&!city.value)city.value=filled=place['place name']+', '+place['state abbreviation'];
+ }catch{}
+};
 // Sends to worker/request.js. If that fails, falls back to the visitor's own email app so no request is lost.
 form.onsubmit=async e=>{
  e.preventDefault();
- const data=Object.fromEntries(new FormData(form)),button=form.querySelector('button');
- output.hidden=true;button.disabled=true;button.textContent='Sending…';
+ const {contact:to,...data}=Object.fromEntries(new FormData(form)),button=form.querySelector('button');
+ data[to.includes('@')?'email':'phone']=to.trim();output.hidden=true;button.disabled=true;button.textContent='Sending…';
  try{
   const r=await fetch('https://api.snackcharge.com/',{method:'POST',body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
   if(!r.ok)throw r.status;
   const {confirmed}=await r.json();
-  form.reset();
+  form.reset();filled='';
   note.textContent='Request sent. Thanks! We’ll reach out within 24 hours.'+(confirmed?' We emailed a confirmation to '+data.email+'. If you don’t see it, check your spam folder.':'');
  }catch{
-  output.value=[data.service+' request',data.place,data.city,'Please contact me at '+data.email].join('\n');
+  output.value=[data.service+' request',data.name,data.street+(data.unit?', '+data.unit:''),(data.city+' '+data.zip).trim(),'Please contact me at '+to.trim()].join('\n');
   output.hidden=false;
   note.innerHTML='Press send in your email app to finish. If it didn’t open, email the text below to <a href="mailto:info@snackcharge.com">info@snackcharge.com</a>.';
   location.href='mailto:info@snackcharge.com?subject='+encodeURIComponent('SnackCharge request: '+data.service)+'&body='+encodeURIComponent(output.value.replaceAll('\n','\r\n'));

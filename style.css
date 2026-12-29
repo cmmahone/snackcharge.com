@@ -30,7 +30,7 @@ nav a[aria-current]{color:#ffe44e;text-decoration:underline;text-underline-offse
 .machines .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.machines img{width:100%;height:auto;border-radius:12px;margin-bottom:26px}.credit{font-size:13px;max-width:none}.machines article p{margin-bottom:0}
 article .more{margin-bottom:14px}article .more+a{margin-top:0}
 .pay{display:block;width:330px;max-width:100%;height:auto;margin-top:4px}
-article .head{margin-top:0}
+article .head{margin-top:0}@media(max-width:830px){.head{display:flex;align-items:center;gap:12px}article .head svg{flex:none;width:44px;margin:0}.head h3{font-size:27px}}
 .drop{position:relative}.drop>div{display:none;position:absolute;z-index:9;top:100%;left:-18px;padding-top:12px}
 .drop>div a{display:block;background:#fffbed;color:#22193c;padding:13px 18px;white-space:nowrap}.drop>div a:first-child{border-radius:12px 12px 0 0;padding-top:17px}.drop>div a:last-child{border-radius:0 0 12px 12px;padding-bottom:17px}
 .drop>div a:hover,.drop>div a:focus,.drop>div a[aria-current]{background:#ffe44e;color:#22193c;text-decoration:none}
@@ -57,3 +57,4 @@ dialog .top{display:flex;justify-content:space-between;align-items:center;gap:16
 #lines{list-style:none;padding:0;margin:20px 0 0}#lines li{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid #e6dfcc}#lines img{width:58px;height:62px;object-fit:contain}#lines strong{flex:1;font-size:18px}#lines .qty{margin:0;gap:6px}#lines .qty button{width:42px;height:42px}
 #details{gap:22px;border-top:1px solid #e6dfcc;padding-top:20px}fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}legend{font-size:22px;font-weight:900;letter-spacing:-.04em;margin-bottom:12px}.wide{grid-column:1/-1}dialog label{align-content:start}dialog input,dialog textarea{border:1px solid #a79fb8}dialog textarea{height:96px}#sent textarea{height:260px;margin-bottom:16px}#sent h3{margin-top:26px}
 @media(max-width:550px){dialog{max-height:100dvh;height:100dvh;border-radius:0;margin:0}fieldset{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:2fr 3fr;gap:14px}
