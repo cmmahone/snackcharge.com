@@ -29,7 +29,7 @@ p{max-width:47ch;margin:1.2em 0;font-size:clamp(17px,1.4vw,22px)}
 svg{width:100%;display:block}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:45px}
 article{padding:28px 0;border-top:3px solid}article{display:flex;flex-direction:column}article a{margin-top:auto}article ul{padding-left:1.15em;margin:20px 0 28px}article li+li{margin-top:14px}article li::marker{color:var(--purple)}article svg{width:82px;margin-bottom:26px}
-.region{background:var(--yellow)}.region p{margin:0}#areas{background:none}#areas ul{margin:18px 0;padding-left:1.15em;font-size:clamp(17px,1.4vw,22px)}#areas li+li{margin-top:12px}#areas li::marker{color:var(--purple)}
+.region{background:var(--yellow)}.region p{margin:0}.approach{row-gap:48px}.approach .cards{grid-column:1/-1;margin:0}.approach h3{margin-bottom:14px}#areas{background:none}#areas ul{margin:18px 0;padding-left:1.15em;font-size:clamp(17px,1.4vw,22px)}#areas li+li{margin-top:12px}#areas li::marker{color:var(--purple)}
 #services{padding-block:44px 56px}#services h2{font-size:32px}#services .cards{margin-top:24px}#services article{border:0;padding:0}
 /* Service icon and title lift, and a yellow marker sweeps behind the title. */
 #services .head{align-self:flex-start;text-decoration:none}#services .head h3{padding:0 5px;margin-left:-5px;background:linear-gradient(var(--yellow),var(--yellow)) 0 90%/0 45% no-repeat}
