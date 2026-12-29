@@ -69,30 +69,22 @@ nav a[aria-current]{color:#ffe44e;text-decoration:underline;text-underline-offse
 <label>Office or venue<input required name="place" placeholder="Location name"></label>
 <label>City and state or district<input required name="city" placeholder="City, state or DC"></label>
 <label>Contact email<input required name="email" type="email" autocomplete="email"></label>
-<input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-<button>Send request ↗</button><p id="status" role="status">We’ll use your details to reply to your request. Prefer email? <a href="mailto:info@snackcharge.com">info@snackcharge.com</a></p>
+<button>Email your request ↗</button><p id="status" role="status">This opens your email app with the request filled in. Or write to us at <a href="mailto:info@snackcharge.com">info@snackcharge.com</a>.</p>
 <textarea readonly hidden aria-label="Request ready to copy" id="draft"></textarea></form></section>
 </main><footer><a href="#top" class="logo"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+PHBhdGggc3Ryb2tlPSIjMjIxOTNjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmZTA0MyIgZD0iTTE5IDFIMzlMMjMgMThIMzVMMyA0NEwxNSAyNEgyWiIvPjwvc3ZnPg=="> SnackCharge</a><a href="about.html">About Us</a><a href="#top">Back to top ↑</a></footer>
 <script>
-const form=document.querySelector('#inquiry'),service=document.querySelector('#kind'),output=document.querySelector('#draft'),note=document.querySelector('#status'),button=form.querySelector('button');
+const form=document.querySelector('#inquiry'),service=document.querySelector('#kind'),output=document.querySelector('#draft'),note=document.querySelector('#status');
 document.querySelectorAll('[data-kind]').forEach(a=>a.onclick=()=>{service.selectedIndex=Number(a.dataset.kind)});
 const wanted=new URLSearchParams(location.search).get('service');
 if(/^[0-3]$/.test(wanted))service.selectedIndex=Number(wanted);
-form.onsubmit=async e=>{
+form.oninput=()=>output.hidden=true;
+form.onsubmit=e=>{
  e.preventDefault();
  const data=Object.fromEntries(new FormData(form));
- button.disabled=true;output.hidden=true;note.textContent='Sending…';
- try{
-  const res=await fetch('https://formsubmit.co/ajax/info@snackcharge.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'SnackCharge request: '+data.service})});
-  const reply=await res.json();
-  if(!res.ok||String(reply.success)!=='true')throw new Error(reply.message);
-  form.reset();note.textContent='Thanks! Your request was sent. We’ll reply by email.';
- }catch(err){
-  console.error(err);
-  note.innerHTML='Your request didn’t send. Please email the text below to <a href="mailto:info@snackcharge.com">info@snackcharge.com</a>.';
-  output.value=[data.service+' request',data.place,data.city,'Please contact me at '+data.email].join('\n');
-  output.hidden=false;output.focus();output.select();
- }finally{button.disabled=false}
+ output.value=[data.service+' request',data.place,data.city,'Please contact me at '+data.email].join('\n');
+ output.hidden=false;
+ note.innerHTML='Press send in your email app to finish. If it didn’t open, email the text below to <a href="mailto:info@snackcharge.com">info@snackcharge.com</a>.';
+ location.href='mailto:info@snackcharge.com?subject='+encodeURIComponent('SnackCharge request: '+data.service)+'&body='+encodeURIComponent(output.value.replaceAll('\n','\r\n'));
 };
 </script>
 <!-- Elfsight AI Chatbot -->
