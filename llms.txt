@@ -40,7 +40,11 @@ Washington, DC area:
 - Snack, drink and cold food machines: any business that wants food and drinks on site for staff or customers
 - Coffee machines: offices and other businesses with staff and visitors
 
-SnackCharge works with spaces of all sizes, from small offices to busy venues.
+SnackCharge works with spaces of all sizes, from small offices to busy venues. The machines suit many kinds of places:
+
+- Workplaces: offices, warehouses, medical offices and car dealerships
+- Food and fun: coffee shops, bars, restaurants, indoor play areas and event venues
+- Everyday stops: salons, gyms, hotels, apartment buildings and schools
 
 ### Power bank rentals
 
