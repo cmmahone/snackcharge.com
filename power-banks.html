@@ -69,22 +69,23 @@
 <ul id="lines"></ul>
 <form id="details"><p>No account or payment needed. We’ll reach out within 24 hours to confirm your request.</p>
 <fieldset><legend>Your details</legend>
-<label class="wide">Full name<input required name="name" autocomplete="name"></label>
-<label>Email<input required name="email" type="email" autocomplete="email"></label>
-<label>Phone number<input required name="phone" type="tel" autocomplete="tel" minlength="7"></label></fieldset>
+<label class="wide">Full name<input required name="name" maxlength="100" autocomplete="name"></label>
+<label>Email<input required name="email" maxlength="254" type="email" autocomplete="email"></label>
+<label>Phone number<input required name="phone" maxlength="40" type="tel" autocomplete="tel" minlength="7"></label></fieldset>
 <fieldset><legend>Venue</legend>
-<label class="wide">Venue name<input required name="venue" autocomplete="organization"></label>
-<label class="wide">Street address<input required name="street" autocomplete="address-line1"></label>
-<label class="wide">Suite or floor (optional)<input name="unit" autocomplete="address-line2"></label>
+<label class="wide">Venue name<input required name="venue" maxlength="120" autocomplete="organization"></label>
+<label class="wide">Street address<input required name="street" maxlength="160" autocomplete="address-line1"></label>
+<label class="wide">Suite or floor (optional)<input name="unit" maxlength="60" autocomplete="address-line2"></label>
 <label>ZIP code<input required name="zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" title="Five-digit ZIP code"></label>
-<label>City<input required name="city" autocomplete="address-level2"></label>
-<label>State<input required name="state" autocomplete="address-level1" placeholder="PA, NJ, DC…"></label>
-<label class="wide">Anything else? (optional)<textarea name="notes" placeholder="Black or white, where it will go, best time to call"></textarea></label></fieldset>
+<label>City<input required name="city" maxlength="80" autocomplete="address-level2"></label>
+<label>State<input required name="state" maxlength="40" autocomplete="address-level1" placeholder="PA, NJ, DC…"></label>
+<label class="wide">Anything else? (optional)<textarea name="notes" maxlength="2000" placeholder="Black or white, where it will go, best time to call"></textarea></label></fieldset>
 <button>Send request</button></form>
+<div id="done" hidden><h3>Request sent</h3><p>Thanks! We’ll reach out within 24 hours to confirm the details.</p><p id="mailed">We emailed a confirmation to <strong></strong>. If you don’t see it, check your spam folder.</p><button type="button" id="finish">Done</button></div>
 <div id="sent" hidden><h3>One last step</h3><p>Press send in your email app to finish. We’ll reach out within 24 hours to confirm your request.</p><p>If your email app didn’t open, send the text below to <a href="mailto:info@snackcharge.com">info@snackcharge.com</a>.</p><textarea readonly aria-label="Request ready to copy"></textarea><button type="button" id="back">Edit request</button></div>
 </dialog>
 <script>
-const $=s=>document.querySelector(s),dialog=$('#order'),details=$('#details'),sent=$('#sent'),cards=[...document.querySelectorAll('.range article')];
+const $=s=>document.querySelector(s),dialog=$('#order'),details=$('#details'),sent=$('#sent'),done=$('#done'),cards=[...document.querySelectorAll('.range article')];
 const names=cards.map(c=>c.querySelector('h4').textContent);
 let cart={};
 try{const saved=JSON.parse(localStorage.getItem('order'))||{};for(const n of names)if(Number.isInteger(saved[n])&&saved[n]>0&&saved[n]<100)cart[n]=saved[n]}catch{}
@@ -108,27 +109,38 @@ function render(){
  document.querySelectorAll('.add').forEach(b=>b.hidden=!!cart[b.dataset.name]);
  document.querySelectorAll('[data-line]').forEach(l=>l.hidden=!cart[l.dataset.line]);
  $('#cart').hidden=!count;$('#cart span').textContent=count+(count===1?' station':' stations')+' added';
- $('#empty').hidden=!!count;details.hidden=!count||!sent.hidden;
+ $('#empty').hidden=!!count||!done.hidden;details.hidden=!count||!sent.hidden;
  try{localStorage.setItem('order',JSON.stringify(cart))}catch{}
 }
-function change(n,by){const q=(cart[n]||0)+by;if(q>0)cart[n]=Math.min(q,99);else delete cart[n];sent.hidden=true;render()}
+function change(n,by){const q=(cart[n]||0)+by;if(q>0)cart[n]=Math.min(q,99);else delete cart[n];sent.hidden=done.hidden=true;render()}
 document.addEventListener('click',e=>{
  const step=e.target.closest('[data-step]'),add=e.target.closest('.add'),open=e.target.closest('[data-order]');
  if(add){change(add.dataset.name,1);add.nextSibling.lastChild.focus()}
  if(step){const q=step.parentNode;change(q.dataset.name,Number(step.dataset.step));if(q.hidden)q.previousSibling.focus()}
- if(open){e.preventDefault();sent.hidden=true;render();dialog.showModal();dialog.scrollTop=0}
+ if(open){e.preventDefault();sent.hidden=done.hidden=true;render();dialog.showModal();dialog.scrollTop=0}
  if(e.target===dialog||e.target.closest('.x'))dialog.close();
 });
 $('#browse').onclick=()=>{dialog.close();$('#stations').scrollIntoView()};
+$('#finish').onclick=()=>dialog.close();
 $('#back').onclick=()=>{sent.hidden=true;render()};
-// ponytail: opens the visitor's email app; swap for a POST once the request backend exists
-details.onsubmit=e=>{
+// Sends to worker/request.js. If that fails, falls back to the visitor's own email app so no request is lost.
+details.onsubmit=async e=>{
  e.preventDefault();
- const d=Object.fromEntries(new FormData(details)),count=total();
+ const d=Object.fromEntries(new FormData(details)),count=total(),button=details.querySelector('button');
  const text=['Station request: '+count+(count===1?' station':' stations'),...Object.entries(cart).map(([n,q])=>q+' x '+n),'',
   'Name: '+d.name,'Email: '+d.email,'Phone: '+d.phone,'','Venue: '+d.venue,'Address: '+d.street+(d.unit?', '+d.unit:''),d.city+', '+d.state+' '+d.zip,...(d.notes?['','Notes: '+d.notes]:[])].join('\n');
- sent.querySelector('textarea').value=text;sent.hidden=false;render();dialog.scrollTop=0;
- location.href='mailto:info@snackcharge.com?subject='+encodeURIComponent('SnackCharge station request: '+d.venue)+'&body='+encodeURIComponent(text.replaceAll('\n','\r\n'));
+ button.disabled=true;button.textContent='Sending…';
+ try{
+  const r=await fetch('https://api.snackcharge.com/',{method:'POST',body:JSON.stringify({...d,stations:cart}),signal:AbortSignal.timeout(15000)});
+  if(!r.ok)throw r.status;
+  const {confirmed}=await r.json();
+  $('#mailed').hidden=!confirmed;$('#mailed strong').textContent=d.email;
+  cart={};details.reset();done.hidden=false;render();
+ }catch{
+  sent.querySelector('textarea').value=text;sent.hidden=false;render();
+  location.href='mailto:info@snackcharge.com?subject='+encodeURIComponent('SnackCharge station request: '+d.venue)+'&body='+encodeURIComponent(text.replaceAll('\n','\r\n'));
+ }
+ button.disabled=false;button.textContent='Send request';dialog.scrollTop=0;
 };
 render();
 </script>
