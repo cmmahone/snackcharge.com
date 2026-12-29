@@ -29,7 +29,9 @@ p{max-width:47ch;margin:1.2em 0;font-size:clamp(17px,1.4vw,22px)}
 svg{width:100%;display:block}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:45px}
 article{padding:28px 0;border-top:3px solid}article{display:flex;flex-direction:column}article a{margin-top:auto}article ul{padding-left:1.15em;margin:20px 0 28px}article li+li{margin-top:14px}article li::marker{color:var(--purple)}article svg{width:82px;margin-bottom:26px}
-.region{background:var(--yellow)}.region p{margin:0}
+.region{background:var(--yellow)}.region p{margin:0}#areas{background:none}
+#services{padding-block:44px 56px}#services h2{font-size:32px}#services .cards{margin-top:24px}#services article{border:0;padding:0}
+@media(max-width:830px){#services article+article{border-top:2px solid var(--line);margin-top:28px;padding-top:24px}}
 form{display:grid;gap:14px}label{display:grid;gap:5px;font-weight:bold}
 input,select,textarea{width:100%;min-width:0;font:16px Arial;padding:14px;border-radius:9px;background:white;border:0;color:var(--ink)}
 form p{margin:0;font-size:15px}textarea{height:158px}footer{font-size:14px;justify-content:flex-start}@media(max-width:550px){footer{padding-bottom:90px}}
