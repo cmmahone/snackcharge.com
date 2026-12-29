@@ -47,7 +47,7 @@ h4{font-size:25px;letter-spacing:-.04em;line-height:1.1;margin:0 0 14px}
 dl{display:grid;grid-template-columns:auto 1fr;margin:0;font-size:15px}dt,dd{margin:0;padding:10px 0;border-top:1px solid #e6dfcc}dt{color:#6a6280;padding-right:16px}dd{font-weight:bold;text-align:right;text-wrap:balance}
 .lineup .credit{margin-top:32px}.setup{background:#5030ce;color:#fffbed}.setup li::before{background:#ffe44e;color:#22193c}
 @media(max-width:830px){.how ol{grid-template-columns:1fr;gap:34px}.group{margin-top:40px}}
-.why>p{max-width:760px;margin-bottom:40px}
+.why>p,.why>ul{max-width:860px}.why>ul{margin:20px 0 48px;padding-left:1.15em}.why>ul li+li{margin-top:12px}.why li::marker{color:#5030ce}.why article p{margin:0 0 14px}.why article h3{margin-bottom:18px}.why article ul{margin:0 0 14px}
 [hidden]{display:none!important}
 .add,.qty{margin-top:22px}.range .add{width:100%}.add:hover,.qty button:hover,.range button:hover,dialog button:hover{background:#5030ce;color:#fffbed}
 .qty{display:flex;align-items:center;justify-content:space-between;background:#fff4b8;border-radius:40px}.qty button{width:51px;height:51px;padding:0;font-size:24px;line-height:1}.qty button:disabled{opacity:.4}.qty output{min-width:2ch;text-align:center;font-weight:900;font-size:20px}
@@ -63,6 +63,6 @@ dialog .top{display:flex;justify-content:space-between;align-items:center;gap:16
 .more{align-self:flex-start;background:#5030ce;color:#fffbed}.more:hover{background:#22193c}
 #services .cards{margin-top:0}
 .duo{display:flex;justify-content:center;align-items:flex-end}.duo img{width:50%;max-width:270px;height:auto}@media(max-width:830px){.duo img{max-width:200px}}
-.options{margin-top:56px}.options h4{margin:0}
 @media(max-width:550px){.range article{padding:20px}.range img{height:190px;margin-bottom:14px}}
 dialog .star{color:#c62828}
+dd small{margin:4px 0 0;font:italic 13px Arial;letter-spacing:0;text-transform:none;color:#6a6280}
