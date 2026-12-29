@@ -30,10 +30,12 @@ nav a[aria-current]{color:#ffe44e;text-decoration:underline;text-underline-offse
 .machines .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.machines img{width:100%;height:auto;border-radius:12px;margin-bottom:26px}.credit{font-size:13px;max-width:none}.machines article p{margin-bottom:0}
 .pay{display:block;width:330px;max-width:100%;height:auto;margin-top:4px}
 article .head{margin-top:0}@media(max-width:830px){.head{display:flex;align-items:center;gap:12px}article .head svg{flex:none;width:44px;margin:0}.head h3{font-size:27px}}
-.drop{position:relative}.drop>div{display:none;position:absolute;z-index:9;top:100%;left:-18px;padding-top:12px}
+.drop{position:relative}.drop>div{position:absolute;z-index:9;top:100%;left:-18px;padding-top:12px}
 .drop>div a{display:block;background:#fffbed;color:#22193c;padding:13px 18px;white-space:nowrap}.drop>div a:first-child{border-radius:12px 12px 0 0;padding-top:17px}.drop>div a:last-child{border-radius:0 0 12px 12px;padding-bottom:17px}
 .drop>div a:hover,.drop>div a:focus,.drop>div a[aria-current]{background:#ffe44e;color:#22193c;text-decoration:none}
-@media(hover:hover){.drop:hover>div,.drop:focus-within>div{display:block}.drop>a::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}}
+.drop summary{list-style:none;cursor:pointer;font-weight:bold;white-space:nowrap}.drop summary::-webkit-details-marker{display:none}.drop summary:hover{text-decoration:underline}.drop summary::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* Tap or click opens the menu everywhere; a mouse can also just hover. */
+@media(hover:hover){.drop:hover::details-content{content-visibility:visible;block-size:auto}}
 .drop>div a+a{margin-top:-1px}
 .how{background:#ffe44e}.how ol{list-style:none;counter-reset:s;padding:0;margin:45px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
 .how li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:12px 10px;align-items:center;align-content:start}.how li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#5030ce;color:#fffbed;font-size:15px;font-weight:900}.how li h3{font-size:28px;margin:0}.how li p{grid-column:1/-1;font-size:17px;margin:0}.how li a{text-decoration:underline}
@@ -58,3 +60,6 @@ dialog .top{display:flex;justify-content:space-between;align-items:center;gap:16
 @media(max-width:550px){dialog{max-height:100dvh;height:100dvh;border-radius:0;margin:0}fieldset{grid-template-columns:1fr}}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .star{color:#ff8a80}
+.more{align-self:flex-start;background:#5030ce;color:#fffbed}.more:hover{background:#22193c}
+#services .cards{margin-top:0}
+.duo{display:flex;justify-content:center;align-items:flex-end}.duo img{width:50%;max-width:270px;height:auto}@media(max-width:830px){.duo img{max-width:200px}}
