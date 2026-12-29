@@ -97,7 +97,7 @@ Each person chooses a drink, pays and gets a cup made when they order it. Nobody
 | Machine | Type | Capacity | Selection | Size |
 |---|---|---|---|---|
 | Countertop Coffee | Countertop | Up to 150 cups | 11 hot drinks | 16.4 in W × 18.2 in D × 30.2 in H |
-| Floor Coffee | Floor-standing | Up to 160 cups | 20 drinks | 28.9 in W × 31.1 in D × 6 ft 4 in H |
+| Floor Coffee | Floor-standing | Up to 160 cups | 20 hot drinks | 28.9 in W × 31.1 in D × 6 ft 4 in H |
 | Hot and Iced Coffee | Floor-standing | 180 cups | 20+ hot and iced drinks | 42.5 in W × 31.3 in D × 6 ft 4 in H |
 
 ### How to get started
