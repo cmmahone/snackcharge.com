@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="bolt.svg?v=2">
 <title>SnackCharge | Vending, coffee &amp; power bank rentals</title>
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <header id="top"><a class="logo" href="#top"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+PHBhdGggc3Ryb2tlPSIjMjIxOTNjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmZTA0MyIgZD0iTTE5IDFIMzlMMjMgMThIMzVMMyA0NEwxNSAyNEgyWiIvPjwvc3ZnPg=="> SnackCharge</a><nav><a class="about" href="about.html">About Us</a><details class="drop"><summary><span class="wide-only">Services</span><span class="phone-only">Menu</span></summary><div><a href="power-banks.html">Power bank rentals</a><a href="snacks-drinks.html">Snacks &amp; drinks</a><a href="coffee.html">Fresh coffee machines</a><a class="phone-only" href="#areas">Service areas</a><a class="phone-only" href="about.html">About Us</a></div></details><a href="#areas">Service areas</a><a class="btn" href="#request">Get started</a></nav></header>
 <script>addEventListener('pointerdown',e=>{const menu=document.querySelector('.drop');if(!menu.contains(e.target))menu.open=false});addEventListener('click',e=>{const menu=e.target.closest('.drop a')?.closest('.drop');if(menu)menu.open=false})</script>
 <main>
@@ -21,7 +21,8 @@
 <svg x="333" y="122" width="177" height="330" viewBox="163 16 394 736"><image href="coffee-floor.png" width="720" height="760"/></svg>
 <path fill="#fffbed" d="M50 54Q50 96 87 96Q50 96 50 138Q50 96 13 96Q50 96 50 54M456 41Q456 72 484 72Q456 72 456 103Q456 72 428 72Q456 72 456 41"/>
 </svg></section>
-<section class="offer"><div><h2>We place a machine in your business. <strong>FREE.</strong></h2><p>People pay only for what they use. We bring the machine, set it up and look after it.</p></div></section>
+<section class="earn"><h2>Earn up to <strong>20%</strong> of sales.</h2><p>For qualifying locations. <a href="#request" data-kind="4">See if you qualify</a></p></section>
+<section class="offer"><div><h2>We place a machine in your business. <strong>FREE.</strong></h2><p>We bring the machine, set it up and maintain it.</p></div></section>
 <section id="services"><h2>Services</h2>
 <div class="cards">
 <article><a class="head" href="power-banks.html"><svg viewBox="0 0 75 65" aria-hidden="true"><rect x="14" y="3" width="43" height="59" rx="8" stroke="#211939" stroke-width="4" fill="#5030ce"/><path fill="#ffe44e" d="M37 10L22 36H34L30 54 49 26H37Z"/></svg><h3>Power bank rentals</h3></a><ul><li><strong>Keep guests on site.</strong> People with a dying phone often leave early. Renting a charger lets them stay.</li><li><strong>Encourage extra purchases.</strong> If they stay, they may get another coffee or one more round.</li><li><strong>Cut down on interruptions.</strong> Your bartender or barista can point to the station and get back to work.</li><li><strong>Help visitors stay connected.</strong> Parents at a play area can take photos and still have battery for the ride home.</li></ul><a class="btn more" href="power-banks.html">See details</a></article>
@@ -37,7 +38,8 @@
 </ul>
 <p>SnackCharge operates at multiple locations across Greater Philadelphia and the Washington, DC area. Tell us where you’re located and who uses your space.</p></div></section>
 <section id="request"><div><h2>Let’s talk about<br><b>your location.</b></h2><p>Choose a service or start with a consultation if you’re still weighing the options. We currently serve Greater Philadelphia and the Washington, DC area.</p></div>
-<form id="inquiry"><label><span>What do you need? <b class="star" aria-hidden="true">*</b></span><select id="kind" name="service"><option>Consultation</option><option>Vending station</option><option>Coffee vending machine</option><option>Power bank rentals</option></select></label>
+<form id="inquiry"><label><span>What do you need? <b class="star" aria-hidden="true">*</b></span><select id="kind" name="service"><option>Consultation</option><option>Vending station</option><option>Coffee vending machine</option><option>Power bank rentals</option><option>20% offer</option></select></label>
+<label hidden>What interests you most?<select id="interest" name="interest" disabled><option>Not sure yet</option><option>Power bank rentals</option><option>Snacks and drinks</option><option>Fresh coffee</option><option>All three</option></select></label>
 <label><span>Name <b class="star" aria-hidden="true">*</b></span><input required name="name" maxlength="100" autocomplete="name"></label>
 <label><span>Email or phone <b class="star" aria-hidden="true">*</b></span><input required name="contact" inputmode="email" maxlength="254" autocomplete="email"></label>
 <label><span>Street address <b class="star" aria-hidden="true">*</b></span><input required name="street" maxlength="160" autocomplete="address-line1"></label>
@@ -51,10 +53,13 @@
 <nav aria-label="Company"><strong>Company</strong><a href="about.html">About Us</a><a href="index.html#request">Contact us</a><a href="mailto:info@snackcharge.com">info@snackcharge.com</a></nav>
 <div class="legal"><span>© 2026 SnackCharge LLC. All rights reserved.</span><a href="service-policy.html">Service Policy</a><a href="privacy.html">Privacy Policy</a></div></footer>
 <script>
+// The 20% offer also asks which service they want. Hidden and not sent for every other choice.
+const interest=document.querySelector('#interest'),ask=()=>{interest.parentElement.hidden=interest.disabled=document.querySelector('#kind').value!=='20% offer'};
 const form=document.querySelector('#inquiry'),service=document.querySelector('#kind'),output=document.querySelector('#draft'),note=document.querySelector('#status');
-document.querySelectorAll('[data-kind]').forEach(a=>a.onclick=()=>{service.selectedIndex=Number(a.dataset.kind)});
+document.querySelectorAll('[data-kind]').forEach(a=>a.onclick=()=>{service.selectedIndex=Number(a.dataset.kind);ask()});
 const wanted=new URLSearchParams(location.search).get('service');
 if(/^[0-3]$/.test(wanted))service.selectedIndex=Number(wanted);
+service.onchange=ask;addEventListener('pageshow',ask);
 const {contact,zip,city}=form.elements;
 let filled='';
 form.oninput=async e=>{
@@ -80,10 +85,10 @@ form.onsubmit=async e=>{
   const r=await fetch('https://api.snackcharge.com/',{method:'POST',body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
   if(!r.ok)throw r.status;
   const {confirmed}=await r.json();
-  form.reset();filled='';
+  form.reset();ask();filled='';
   note.textContent='Request sent. Thanks! We’ll reach out within 24 hours.'+(confirmed?' We emailed a confirmation to '+data.email+'. If you don’t see it, check your spam folder.':'');
  }catch{
-  output.value=[data.service+' request',data.name,data.street+(data.unit?', '+data.unit:''),(data.city+' '+data.zip).trim(),'Please contact me at '+to.trim()].join('\n');
+  output.value=[data.service+' request',...(data.interest?['Most interested in: '+data.interest]:[]),data.name,data.street+(data.unit?', '+data.unit:''),(data.city+' '+data.zip).trim(),'Please contact me at '+to.trim()].join('\n');
   output.hidden=false;
   note.innerHTML='Press send in your email app to finish. If it didn’t open, email the text below to <a href="mailto:info@snackcharge.com">info@snackcharge.com</a>.';
   location.href='mailto:info@snackcharge.com?subject='+encodeURIComponent('SnackCharge request: '+data.service)+'&body='+encodeURIComponent(output.value.replaceAll('\n','\r\n'));
