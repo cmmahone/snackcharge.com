@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="bolt.svg?v=2">
 <title>SnackCharge | Vending, coffee &amp; power bank rentals</title>
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 <header id="top"><a class="logo" href="#top"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+PHBhdGggc3Ryb2tlPSIjMjIxOTNjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmZTA0MyIgZD0iTTE5IDFIMzlMMjMgMThIMzVMMyA0NEwxNSAyNEgyWiIvPjwvc3ZnPg=="> SnackCharge</a><nav><a class="about" href="about.html">About Us</a><details class="drop"><summary><span class="wide-only">Services</span><span class="phone-only">Menu</span></summary><div><a href="power-banks.html">Power bank rentals</a><a href="snacks-drinks.html">Snacks &amp; drinks</a><a href="coffee.html">Fresh coffee machines</a><a class="phone-only" href="#areas">Service areas</a><a class="phone-only" href="about.html">About Us</a></div></details><a href="#areas">Service areas</a><a class="btn" href="#request">Get started</a></nav></header>
 <script>addEventListener('pointerdown',e=>{const menu=document.querySelector('.drop');if(!menu.contains(e.target))menu.open=false});addEventListener('click',e=>{const menu=e.target.closest('.drop a')?.closest('.drop');if(menu)menu.open=false})</script>
 <main>
@@ -37,9 +37,13 @@
 <li><strong>Everyday stops:</strong> salons, gyms, hotels, apartment buildings and schools</li>
 </ul>
 <p>SnackCharge operates at multiple locations across Greater Philadelphia and the Washington, DC area. Tell us where you’re located and who uses your space.</p></div></section>
-<section id="request"><div><h2>Let’s talk about<br><b>your location.</b></h2><p>Choose a service or start with a consultation if you’re still weighing the options. We currently serve Greater Philadelphia and the Washington, DC area.</p></div>
-<form id="inquiry"><label><span>What do you need? <b class="star" aria-hidden="true">*</b></span><select id="kind" name="service"><option>Consultation</option><option>Vending station</option><option>Coffee vending machine</option><option>Power bank rentals</option><option>See if I qualify for up to 20%</option></select></label>
-<label hidden>What interests you most?<select id="interest" name="interest" disabled><option>Not sure yet</option><option>Power bank rentals</option><option>Snacks and drinks</option><option>Fresh coffee</option><option>All three</option></select></label>
+<section id="request"><div><h2>Let’s talk about<br><b>your location.</b></h2><p>Choose one or more services, or start with a consultation if you’re still weighing the options. We currently serve Greater Philadelphia and the Washington, DC area.</p></div>
+<form id="inquiry"><fieldset class="picks"><legend>What do you need? <b class="star" aria-hidden="true">*</b></legend>
+<label><input type="checkbox" name="service" value="Power bank rentals" data-pick="3">Power bank rentals</label>
+<label><input type="checkbox" name="service" value="Snacks and drinks" data-pick="1">Snacks and drinks</label>
+<label><input type="checkbox" name="service" value="Fresh coffee" data-pick="2">Fresh coffee</label>
+<label><input type="checkbox" name="service" value="Consultation" data-pick="0">Consultation</label>
+<label class="wide"><input type="checkbox" name="service" value="See if I qualify for up to 20%" data-pick="4">See if I qualify for up to 20%</label></fieldset>
 <label><span>Name <b class="star" aria-hidden="true">*</b></span><input required name="name" maxlength="100" autocomplete="name"></label>
 <label><span>Email or phone <b class="star" aria-hidden="true">*</b></span><input required name="contact" inputmode="email" maxlength="254" autocomplete="email"></label>
 <label><span>Street address <b class="star" aria-hidden="true">*</b></span><input required name="street" maxlength="160" autocomplete="address-line1"></label>
@@ -53,17 +57,16 @@
 <nav aria-label="Company"><strong>Company</strong><a href="about.html">About Us</a><a href="index.html#request">Contact us</a><a href="mailto:info@snackcharge.com">info@snackcharge.com</a></nav>
 <div class="legal"><span>© 2026 SnackCharge LLC. All rights reserved.</span><a href="service-policy.html">Service Policy</a><a href="privacy.html">Privacy Policy</a></div></footer>
 <script>
-// The 20% offer also asks which service they want. Hidden and not sent for every other choice.
-const interest=document.querySelector('#interest'),ask=()=>{interest.parentElement.hidden=interest.disabled=document.querySelector('#kind').value!=='See if I qualify for up to 20%'};
-const form=document.querySelector('#inquiry'),service=document.querySelector('#kind'),output=document.querySelector('#draft'),note=document.querySelector('#status');
-document.querySelectorAll('[data-kind]').forEach(a=>a.onclick=()=>{service.selectedIndex=Number(a.dataset.kind);ask()});
-const wanted=new URLSearchParams(location.search).get('service');
-if(/^[0-3]$/.test(wanted))service.selectedIndex=Number(wanted);
-service.onchange=ask;addEventListener('pageshow',ask);
+const form=document.querySelector('#inquiry'),output=document.querySelector('#draft'),note=document.querySelector('#status');
+// Links and ?service= tick a choice and leave the others alone, so people can pick several.
+const picks=[...form.querySelectorAll('[data-pick]')],need=()=>picks[0].setCustomValidity(picks.some(p=>p.checked)?'':'Choose at least one.');
+const pick=n=>{const box=picks.find(p=>p.dataset.pick===n);if(box)box.checked=true;need()};
+document.querySelectorAll('[data-kind]').forEach(a=>a.onclick=()=>pick(a.dataset.kind));
+pick(new URLSearchParams(location.search).get('service'));addEventListener('pageshow',need);
 const {contact,zip,city}=form.elements;
 let filled='';
 form.oninput=async e=>{
- output.hidden=true;
+ output.hidden=true;need();
  const v=contact.value.trim(),ok=v.includes('@')?/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(v):v.replace(/\D/g,'').length>9&&v.length<41;
  contact.setCustomValidity(!v||ok?'':'Enter an email address or a 10-digit phone number.');
  if(e?.target!==zip)return;
@@ -80,15 +83,15 @@ form.oninput=async e=>{
 form.onsubmit=async e=>{
  e.preventDefault();
  const {contact:to,...data}=Object.fromEntries(new FormData(form)),button=form.querySelector('button');
- data[to.includes('@')?'email':'phone']=to.trim();output.hidden=true;button.disabled=true;button.textContent='Sending…';
+ data.service=picks.filter(p=>p.checked).map(p=>p.value).join(', ');data[to.includes('@')?'email':'phone']=to.trim();output.hidden=true;button.disabled=true;button.textContent='Sending…';
  try{
   const r=await fetch('https://api.snackcharge.com/',{method:'POST',body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
   if(!r.ok)throw r.status;
   const {confirmed}=await r.json();
-  form.reset();ask();filled='';
+  form.reset();need();filled='';
   note.textContent='Request sent. Thanks! We’ll reach out within 24 hours.'+(confirmed?' We emailed a confirmation to '+data.email+'. If you don’t see it, check your spam folder.':'');
  }catch{
-  output.value=[data.service+' request',...(data.interest?['Most interested in: '+data.interest]:[]),data.name,data.street+(data.unit?', '+data.unit:''),(data.city+' '+data.zip).trim(),'Please contact me at '+to.trim()].join('\n');
+  output.value=['Request: '+data.service,data.name,data.street+(data.unit?', '+data.unit:''),(data.city+' '+data.zip).trim(),'Please contact me at '+to.trim()].join('\n');
   output.hidden=false;
   note.innerHTML='Press send in your email app to finish. If it didn’t open, email the text below to <a href="mailto:info@snackcharge.com">info@snackcharge.com</a>.';
   location.href='mailto:info@snackcharge.com?subject='+encodeURIComponent('SnackCharge request: '+data.service)+'&body='+encodeURIComponent(output.value.replaceAll('\n','\r\n'));
