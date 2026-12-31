@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="bolt.svg?v=2">
 <title>SnackCharge | Vending, coffee &amp; power bank rentals</title>
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <header id="top"><a class="logo" href="#top"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+PHBhdGggc3Ryb2tlPSIjMjIxOTNjIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0iI2ZmZTA0MyIgZD0iTTE5IDFIMzlMMjMgMThIMzVMMyA0NEwxNSAyNEgyWiIvPjwvc3ZnPg=="> SnackCharge</a><nav><a class="about" href="about.html">About Us</a><details class="drop"><summary><span class="wide-only">Services</span><span class="phone-only">Menu</span></summary><div><a href="power-banks.html">Power bank rentals</a><a href="snacks-drinks.html">Snacks &amp; drinks</a><a href="coffee.html">Fresh coffee machines</a><a class="phone-only" href="#areas">Service areas</a><a class="phone-only" href="about.html">About Us</a></div></details><a href="#areas">Service areas</a><a class="btn" href="#request">Get started</a></nav></header>
 <script>addEventListener('pointerdown',e=>{const menu=document.querySelector('.drop');if(!menu.contains(e.target))menu.open=false});addEventListener('click',e=>{const menu=e.target.closest('.drop a')?.closest('.drop');if(menu)menu.open=false})</script>
 <main>
@@ -22,14 +22,13 @@
 <path fill="#fffbed" d="M50 54Q50 96 87 96Q50 96 50 138Q50 96 13 96Q50 96 50 54M456 41Q456 72 484 72Q456 72 456 103Q456 72 428 72Q456 72 456 41"/>
 </svg></section>
 <section class="earn"><h2>Earn up to <strong>20%</strong> of sales.</h2><p>For qualifying locations. <a href="#request" data-kind="4">See if you qualify</a></p></section>
-<section class="offer"><div><h2>We place a machine in your business. <strong>FREE.</strong></h2><p>We bring the machine, set it up and maintain it.</p></div></section>
 <section id="services"><h2>Services</h2>
 <div class="cards">
 <article><a class="head" href="power-banks.html"><svg viewBox="0 0 75 65" aria-hidden="true"><rect x="14" y="3" width="43" height="59" rx="8" stroke="#211939" stroke-width="4" fill="#5030ce"/><path fill="#ffe44e" d="M37 10L22 36H34L30 54 49 26H37Z"/></svg><h3>Power bank rentals</h3></a><ul><li><strong>Keep guests on site.</strong> People with a dying phone often leave early. Renting a charger lets them stay.</li><li><strong>Encourage extra purchases.</strong> If they stay, they may get another coffee or one more round.</li><li><strong>Cut down on interruptions.</strong> Your bartender or barista can point to the station and get back to work.</li><li><strong>Help visitors stay connected.</strong> Parents at a play area can take photos and still have battery for the ride home.</li></ul><a class="btn more" href="power-banks.html">See details</a></article>
 <article><a class="head" href="snacks-drinks.html"><svg viewBox="0 0 75 65" aria-hidden="true"><use href="#can" x="40" y="4" color="#95e4cd"/><use href="#bag" x="2" y="8" color="#ff865f"/></svg><h3>Snacks &amp; drinks</h3></a><ul><li><strong>Make breaks easy.</strong> Your team can grab a snack between meetings and still have time to eat it.</li><li><strong>Keep drinks close.</strong> When someone wants a cold drink, they don’t have to leave the office.</li><li><strong>Look after busy staff.</strong> On days when lunch gets skipped, there’s still something to eat nearby.</li><li><strong>Ease the wait.</strong> Clients who show up early can have a snack or a drink while they wait.</li></ul><a class="btn more" href="snacks-drinks.html">See details</a></article>
 <article><a class="head" href="coffee.html"><svg viewBox="0 0 75 65" aria-hidden="true"><path d="M12 20H57V43Q57 62 34 62T12 43ZM57 25Q83 25 57 47" fill="#ffe44e" stroke="#211939" stroke-width="4"/><path d="M23 15Q15 8 24 2M39 15Q31 8 40 2" stroke="#5030ce" stroke-width="4" fill="none"/></svg><h3>Fresh coffee machines</h3></a><ul><li><strong>Make clients feel welcome.</strong> The smell of fresh coffee is a nice thing to walk into.</li><li><strong>Skip the coffee run.</strong> Your team can get a hot cup in the office instead of going out for one.</li><li><strong>Bring people together.</strong> People end up talking while they wait for their coffee.</li><li><strong>Brighten the workday.</strong> A hot cup helps on a slow morning or a long afternoon.</li></ul><a class="btn more" href="coffee.html">See details</a></article>
 </div></section>
-<section class="region" id="trial"><h2>Try it risk-free for 90&nbsp;days.</h2><div><p>Put one of our machines in your space and see how people use it. There’s no commitment during the trial.</p><p>If you’d like to keep it after 90 days, choose a 6-month or 1-year agreement. If not, we’ll take it back.</p><p><a href="service-policy.html">See our service policy</a></p></div></section>
+<section class="offer"><div><h2>We place a machine in your business. <strong>FREE.</strong></h2><p>We bring the machine, set it up and maintain it. <a href="service-policy.html">See our service policy</a></p></div></section>
 <section class="region" id="areas"><div><h2>From small offices to busy venues.</h2></div><div><p>Our machines suit many kinds of businesses and venues:</p>
 <ul>
 <li><strong>Workplaces:</strong> offices, warehouses, medical offices and car dealerships</li>
@@ -62,7 +61,7 @@ const form=document.querySelector('#inquiry'),output=document.querySelector('#dr
 const picks=[...form.querySelectorAll('[data-pick]')],need=()=>picks[0].setCustomValidity(picks.some(p=>p.checked)?'':'Choose at least one.');
 const pick=n=>{const box=picks.find(p=>p.dataset.pick===n);if(box)box.checked=true;need()};
 document.querySelectorAll('[data-kind]').forEach(a=>a.onclick=()=>pick(a.dataset.kind));
-pick(new URLSearchParams(location.search).get('service'));addEventListener('pageshow',need);
+(new URLSearchParams(location.search).get('service')??'').split(',').forEach(pick);need();addEventListener('pageshow',need);
 const {contact,zip,city}=form.elements;
 let filled='';
 form.oninput=async e=>{
