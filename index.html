@@ -38,7 +38,7 @@
 </ul>
 <p>SnackCharge operates at multiple locations across Greater Philadelphia and the Washington, DC area. Tell us where you’re located and who uses your space.</p></div></section>
 <section id="request"><div><h2>Let’s talk about<br><b>your location.</b></h2><p>Choose a service or start with a consultation if you’re still weighing the options. We currently serve Greater Philadelphia and the Washington, DC area.</p></div>
-<form id="inquiry"><label><span>What do you need? <b class="star" aria-hidden="true">*</b></span><select id="kind" name="service"><option>Consultation</option><option>Vending station</option><option>Coffee vending machine</option><option>Power bank rentals</option><option>20% offer</option></select></label>
+<form id="inquiry"><label><span>What do you need? <b class="star" aria-hidden="true">*</b></span><select id="kind" name="service"><option>Consultation</option><option>Vending station</option><option>Coffee vending machine</option><option>Power bank rentals</option><option>See if I qualify for up to 20%</option></select></label>
 <label hidden>What interests you most?<select id="interest" name="interest" disabled><option>Not sure yet</option><option>Power bank rentals</option><option>Snacks and drinks</option><option>Fresh coffee</option><option>All three</option></select></label>
 <label><span>Name <b class="star" aria-hidden="true">*</b></span><input required name="name" maxlength="100" autocomplete="name"></label>
 <label><span>Email or phone <b class="star" aria-hidden="true">*</b></span><input required name="contact" inputmode="email" maxlength="254" autocomplete="email"></label>
@@ -54,7 +54,7 @@
 <div class="legal"><span>© 2026 SnackCharge LLC. All rights reserved.</span><a href="service-policy.html">Service Policy</a><a href="privacy.html">Privacy Policy</a></div></footer>
 <script>
 // The 20% offer also asks which service they want. Hidden and not sent for every other choice.
-const interest=document.querySelector('#interest'),ask=()=>{interest.parentElement.hidden=interest.disabled=document.querySelector('#kind').value!=='20% offer'};
+const interest=document.querySelector('#interest'),ask=()=>{interest.parentElement.hidden=interest.disabled=document.querySelector('#kind').value!=='See if I qualify for up to 20%'};
 const form=document.querySelector('#inquiry'),service=document.querySelector('#kind'),output=document.querySelector('#draft'),note=document.querySelector('#status');
 document.querySelectorAll('[data-kind]').forEach(a=>a.onclick=()=>{service.selectedIndex=Number(a.dataset.kind);ask()});
 const wanted=new URLSearchParams(location.search).get('service');
